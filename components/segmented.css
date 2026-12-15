@@ -1,0 +1,131 @@
+/* oblako · Segmented (components/Segmented.tsx). The track takes a size preset (M or L),
+   options sit 2px inside it with a radius 2px smaller. «floating» is the top-bar mode switch. */
+.ob-seg {
+  --h: var(--ob-size-m);
+  --r: var(--ob-size-m-radius);
+  --fs: var(--ob-size-m-font);
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  height: var(--h);
+  padding: 2px;
+  border-radius: var(--r);
+  background: var(--ob-bg-muted);
+}
+.ob-seg--l {
+  --h: var(--ob-size-l);
+  --r: var(--ob-size-l-radius);
+  --fs: var(--ob-size-l-font);
+}
+.ob-seg--s {
+  --h: var(--ob-size-s);
+  --r: var(--ob-size-s-radius);
+  --fs: var(--ob-size-s-font);
+}
+.ob-seg--s button {
+  gap: var(--ob-space-1-5);
+  padding: 0 var(--ob-size-s-px);
+}
+.ob-seg--wide {
+  display: flex;
+}
+.ob-seg button {
+  position: relative;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: calc(var(--r) - 2px);
+  background: transparent;
+  color: var(--ob-text-secondary);
+  font: inherit;
+  font-size: var(--fs);
+  line-height: 1.428;
+  letter-spacing: -0.006em;
+  font-weight: var(--ob-control-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-fast) ease,
+    color var(--ob-duration-move) var(--ob-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-seg button:hover:not(.is-active) {
+    background: var(--ob-bg-muted-hover);
+  }
+}
+.ob-seg button.is-active {
+  color: var(--ob-text);
+}
+.ob-seg button:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 1px;
+}
+.ob-seg__pill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: calc(var(--r) - 2px);
+  background: var(--ob-bg-surface);
+  box-shadow: var(--ob-shadow-pill);
+  pointer-events: none;
+}
+.ob-seg__pill.is-ready {
+  transition: transform var(--ob-duration-move) var(--ob-ease-out);
+}
+.ob-seg--floating {
+  /* Size L, like the tiles next to it: 48 = 4 + 40 + 4 */
+  height: var(--ob-size-l);
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--ob-radius-xl);
+  background: var(--ob-bg-surface);
+  box-shadow: var(--ob-shadow-floating);
+}
+.ob-seg--floating button {
+  height: 100%;
+  padding: 0 14px;
+  font-weight: var(--ob-font-weight-semibold);
+  border-radius: var(--ob-radius-md);
+  color: var(--ob-text-secondary);
+  font-size: 15px;
+  font-weight: var(--ob-font-weight-semibold);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-seg--floating button:hover:not(.is-active) {
+    background: transparent;
+    color: var(--ob-text);
+  }
+}
+.ob-seg--floating .ob-seg__pill {
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--ob-radius-md);
+  background: var(--ob-bg-muted);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-seg__pill.is-ready {
+    transition: none;
+  }
+}
+
+.ob-seg__icon,
+.ob-seg__icon svg {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.ob-seg__icon svg {
+  overflow: visible;
+}
+/* Nunito Sans sits high in its line: the capitals' centre is ~1.5px above the box centre.
+   Lift the icon to the text's optical centre, or it reads as hanging below the label. */
+.ob-seg__icon {
+  translate: 0 -1px;
+}

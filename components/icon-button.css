@@ -1,0 +1,131 @@
+/* oblako · IconButton (components/IconButton.tsx) — icon-btn, gm__close, stats__del */
+.ob-icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition:
+    color var(--ob-duration-fast),
+    background-color var(--ob-duration-fast),
+    box-shadow var(--ob-duration-fast),
+    transform var(--ob-duration-press) var(--ob-ease-out);
+}
+.ob-icon-btn--tile {
+  width: var(--ob-size-l);
+  height: var(--ob-size-l);
+  border-radius: var(--ob-size-l-radius);
+  background: var(--ob-bg-surface);
+  color: var(--ob-text);
+}
+/* hover only where there is a mouse: on a phone a tap would leave the shadow on */
+@media (hover: hover) and (pointer: fine) {
+  .ob-icon-btn--tile:hover:not(:disabled) {
+    box-shadow: var(--ob-shadow-md);
+  }
+}
+.ob-icon-btn--tile:active {
+  transform: scale(0.97);
+}
+.ob-icon-btn--tile[aria-expanded="true"] {
+  color: var(--ob-text-accent);
+}
+.ob-icon-btn--ghost,
+.ob-icon-btn--danger {
+  width: var(--ob-size-s);
+  height: var(--ob-size-s);
+  border-radius: var(--ob-size-s-radius);
+  background: none;
+  color: var(--ob-text-muted);
+}
+/* hover only with a mouse: on a phone a tap would leave the tint on */
+@media (hover: hover) and (pointer: fine) {
+  .ob-icon-btn--ghost:hover:not(:disabled) {
+    background: var(--ob-bg-hover-tint);
+    color: var(--ob-text);
+  }
+  .ob-icon-btn--danger:hover:not(:disabled) {
+    background: var(--ob-bg-danger-soft);
+    color: var(--ob-text-danger);
+  }
+}
+.ob-icon-btn--ghost:active,
+.ob-icon-btn--danger:active {
+  transform: scale(0.95);
+}
+/* primary: green, 3D — a ledge underneath that goes on press (like Button primary) */
+.ob-icon-btn--primary {
+  --ledge: 3.2px;
+  /* press is instant, like Button primary: the drop and the ledge go together */
+  transition: background-color var(--ob-duration-fast);
+  width: var(--ob-size-m);
+  height: var(--ob-size-m);
+  padding-bottom: var(--ledge);
+  border-radius: var(--ob-size-m-radius);
+  background: var(--ob-bg-accent);
+  color: var(--ob-text-on-accent);
+  box-shadow: 0 calc(-1 * var(--ledge)) 0 0 var(--ob-ledge-on-accent) inset;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-icon-btn--primary:hover:not(:disabled) {
+    background: var(--ob-bg-accent-strong);
+  }
+}
+.ob-icon-btn--primary:not(:disabled):active {
+  padding-bottom: 0;
+  box-shadow: none;
+  transform: translateY(calc(var(--ledge) / 2));
+}
+/* size: overrides the variant's own (the box and the corner go together) */
+.ob-icon-btn--s {
+  width: var(--ob-size-s);
+  height: var(--ob-size-s);
+  border-radius: var(--ob-size-s-radius);
+}
+.ob-icon-btn--m {
+  width: var(--ob-size-m);
+  height: var(--ob-size-m);
+  border-radius: var(--ob-size-m-radius);
+}
+.ob-icon-btn--l {
+  width: var(--ob-size-l);
+  height: var(--ob-size-l);
+  border-radius: var(--ob-size-l-radius);
+}
+.ob-icon-btn--primary.ob-icon-btn--l {
+  --ledge: 4px;
+}
+.ob-icon-btn--primary.ob-icon-btn--s {
+  --ledge: 2.5px;
+}
+/* round: a circle at any size */
+.ob-icon-btn.ob-icon-btn--round {
+  border-radius: 50%;
+}
+.ob-icon-btn:disabled {
+  opacity: var(--ob-disabled-opacity);
+  cursor: default;
+}
+.ob-icon-btn:disabled:active {
+  transform: none;
+}
+.ob-icon-btn:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 2px;
+}
+.ob-icon-btn__dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ob-bg-accent);
+  box-shadow: 0 0 0 2px var(--ob-bg-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-icon-btn:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,76 @@
+/* ---------- Menu (components/Menu.tsx) — the site's account menu rows ---------- */
+.ob-menu {
+  display: flex;
+  flex-direction: column;
+}
+.ob-menu__header {
+  padding: var(--ob-space-2);
+}
+.ob-menu__sep {
+  height: 1px;
+  margin: var(--ob-space-1) var(--ob-space-2);
+  background: var(--ob-border-subtle);
+}
+.ob-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ob-space-3);
+  padding: var(--ob-space-2) var(--ob-space-3);
+  border: 0;
+  border-radius: var(--ob-radius-md);
+  background: none;
+  color: var(--ob-text);
+  font: inherit;
+  font-size: var(--ob-font-size-md);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ob-menu__item:focus-visible {
+  outline: none;
+  background: var(--ob-bg-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-menu__item:hover {
+    background: var(--ob-bg-muted);
+  }
+}
+/* a tap shows it was heard (hover is for the mouse only) */
+.ob-menu__item:active {
+  background: var(--ob-bg-muted);
+}
+/* rows are tapped with a finger */
+@media (max-width: 600px), (pointer: coarse) {
+  .ob-menu__item {
+    min-height: 44px;
+  }
+}
+.ob-menu__item--danger {
+  color: var(--ob-text-danger);
+}
+.ob-menu__main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-2);
+  min-width: 0;
+  white-space: nowrap;
+}
+.ob-menu__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--ob-text-muted);
+}
+.ob-menu__item--danger .ob-menu__icon {
+  color: inherit;
+}
+.ob-menu__end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-2);
+  flex: none;
+  color: var(--ob-text-muted);
+}
+.ob-menu__check {
+  color: var(--ob-text);
+}

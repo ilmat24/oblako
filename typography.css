@@ -1,0 +1,54 @@
+/*
+ * oblako · text styles — size, weight, line height and tracking in one class.
+ * Colour isn't part of a style: add it separately (--ob-text, --ob-text-muted…).
+ * The certificates site has its own text rules and doesn't use these yet.
+ */
+.ob-text-page-title {
+  font-size: var(--ob-font-size-2xl);
+  font-weight: var(--ob-font-weight-bold);
+  line-height: var(--ob-line-height-tight);
+  letter-spacing: var(--ob-letter-spacing-tight);
+}
+.ob-text-section-title {
+  font-size: var(--ob-font-size-xl);
+  font-weight: var(--ob-font-weight-bold);
+  line-height: var(--ob-line-height-tight);
+  letter-spacing: var(--ob-letter-spacing-tight);
+}
+.ob-text-card-title {
+  font-size: var(--ob-font-size-lg);
+  font-weight: var(--ob-font-weight-bold);
+  line-height: var(--ob-line-height-snug);
+  letter-spacing: var(--ob-letter-spacing-snug);
+}
+.ob-text-body {
+  font-size: var(--ob-font-size-md);
+  font-weight: var(--ob-font-weight-regular);
+  line-height: var(--ob-line-height-normal);
+  letter-spacing: var(--ob-letter-spacing-snug);
+}
+.ob-text-body-strong {
+  font-size: var(--ob-font-size-md);
+  font-weight: var(--ob-font-weight-semibold);
+  line-height: var(--ob-line-height-normal);
+  letter-spacing: var(--ob-letter-spacing-snug);
+}
+.ob-text-caption {
+  font-size: var(--ob-font-size-sm);
+  font-weight: var(--ob-font-weight-regular);
+  line-height: var(--ob-line-height-snug);
+}
+/* Small caps-like label over a group: «ДАННЫЕ ПОДАРКА» */
+.ob-text-label {
+  font-size: var(--ob-font-size-xs);
+  font-weight: var(--ob-font-weight-bold);
+  line-height: var(--ob-line-height-snug);
+  letter-spacing: var(--ob-letter-spacing-wide);
+  text-transform: uppercase;
+}
+/* Counters, tiny meta */
+.ob-text-micro {
+  font-size: var(--ob-font-size-2xs);
+  font-weight: var(--ob-font-weight-semibold);
+  line-height: var(--ob-line-height-none);
+}

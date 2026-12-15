@@ -1,0 +1,195 @@
+/* ---------- Table (components/Table.tsx) — the statistics table, 1:1 ---------- */
+/* The 8px white edge is a border, not padding: the scroll box ends inside it, so the
+   pinned actions column meets the edge with no gap for the scrolled columns to show */
+.ob-table-wrap {
+  overflow-x: auto;
+  border: var(--ob-space-2) solid var(--ob-bg-surface);
+  border-radius: var(--ob-radius-3xl);
+  background: var(--ob-bg-surface);
+}
+.ob-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ob-text);
+  font-size: var(--ob-font-size-md);
+  white-space: nowrap;
+}
+
+/* Header: a grey rounded bar; it sticks to the top while the page scrolls */
+.ob-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 14px var(--ob-space-2-5);
+  background: var(--ob-bg-muted);
+  color: var(--ob-text-muted);
+  font-weight: var(--ob-font-weight-semibold);
+  text-align: left;
+  /* covers the rows passing above the bar */
+  box-shadow: 0 calc(-1 * var(--ob-space-2)) 0 var(--ob-bg-surface);
+}
+.ob-table th:first-child,
+.ob-table td:first-child {
+  border-radius: var(--ob-radius-lg) 0 0 var(--ob-radius-lg);
+}
+.ob-table th:last-child,
+.ob-table td:last-child {
+  border-radius: 0 var(--ob-radius-lg) var(--ob-radius-lg) 0;
+}
+
+/* Rows: 68 tall (a name with a second line), the whole row lights up under the mouse */
+.ob-table td {
+  height: 68px;
+  padding: var(--ob-space-2-5);
+  vertical-align: middle;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-table tbody tr:hover td {
+    background: var(--ob-bg-subtle);
+  }
+}
+.ob-table-wrap[aria-busy="true"] tbody {
+  opacity: 0.5;
+  transition: opacity var(--ob-duration-fast);
+}
+
+/* Cell kinds */
+.ob-table .ob-table__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ob-table .ob-table__mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.ob-table .ob-table__muted {
+  color: var(--ob-text-muted);
+}
+.ob-table .ob-table__clip {
+  max-width: 130px;
+  overflow: hidden;
+  color: var(--ob-text-muted);
+  text-overflow: ellipsis;
+}
+/* Buttons: pinned to the right edge while the table scrolls sideways */
+.ob-table .ob-table__actions {
+  position: sticky;
+  right: 0;
+  width: 1%;
+  background: var(--ob-bg-surface);
+}
+.ob-table th.ob-table__actions {
+  z-index: 3;
+  background: var(--ob-bg-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-table tbody tr:hover td.ob-table__actions {
+    background: var(--ob-bg-subtle);
+  }
+}
+/* buttons side by side, centred in the row */
+.ob-table__actions > * {
+  vertical-align: middle;
+}
+.ob-table__actions > .ob-icon-btn {
+  display: inline-grid;
+}
+.ob-table__actions > * + * {
+  margin-left: var(--ob-space-2);
+}
+.ob-table__actions {
+  text-align: right;
+}
+
+/* Name cell: icon / avatar, bold title, grey second line */
+.ob-table__title {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-3);
+}
+.ob-table__name {
+  font-weight: var(--ob-font-weight-semibold);
+}
+.ob-table__sub {
+  margin-top: var(--ob-space-0-5);
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-sm);
+}
+.ob-table__empty {
+  margin: 0;
+  padding: var(--ob-space-6) var(--ob-space-3);
+  color: var(--ob-text-muted);
+  text-align: center;
+}
+
+/* Phones: every row is a card of «label … value» lines; the page's grey shows between them */
+@media (max-width: 600px) {
+  .ob-table-wrap {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+  .ob-table,
+  .ob-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ob-space-2);
+    white-space: normal;
+  }
+  .ob-table thead {
+    display: none;
+  }
+  .ob-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ob-space-1-5) var(--ob-space-3);
+    padding: 14px var(--ob-space-4);
+    border-radius: var(--ob-radius-lg);
+    background: var(--ob-bg-surface);
+  }
+  .ob-table tbody td,
+  .ob-table tbody td:first-child,
+  .ob-table tbody td:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--ob-space-3);
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    text-align: right;
+  }
+  .ob-table td[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--ob-text-muted);
+    text-align: left;
+  }
+  /* no value, no line */
+  .ob-table td:empty {
+    display: none;
+  }
+  /* The name: the card's head, the actions on its right */
+  .ob-table tbody td.ob-table__primary {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    margin-bottom: var(--ob-space-1-5);
+    text-align: left;
+  }
+  .ob-table tbody td.ob-table__actions {
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    align-items: center;
+    margin-bottom: var(--ob-space-1-5);
+  }
+  .ob-table .ob-table__clip {
+    max-width: none;
+    white-space: normal;
+  }
+}

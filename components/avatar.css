@@ -1,0 +1,45 @@
+/* ---------- Avatar (components/Avatar.tsx) — the site's header avatar ---------- */
+.ob-avatar {
+  display: inline-grid;
+  flex: none;
+  overflow: hidden;
+  /* a hairline edge: a white picture doesn't melt into a white tile */
+  outline: 1px solid var(--ob-border-subtle);
+  outline-offset: -1px;
+  background: var(--ob-bg-muted);
+}
+.ob-avatar--40 {
+  width: 40px;
+  height: 40px;
+  border-radius: calc(var(--ob-size-l-radius) - 4px);
+}
+.ob-avatar--32 {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ob-radius-sm);
+}
+.ob-avatar > * {
+  grid-area: 1 / 1;
+}
+.ob-avatar__pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ob-avatar__photo {
+  opacity: 0;
+  transition: opacity var(--ob-duration-fast) var(--ob-ease-out);
+}
+.ob-avatar__photo.is-loaded {
+  opacity: 1;
+}
+.ob-avatar__initials {
+  display: grid;
+  place-items: center;
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-sm);
+  font-weight: var(--ob-font-weight-bold);
+}
+.ob-avatar--40 .ob-avatar__initials {
+  font-size: var(--ob-font-size-md);
+}

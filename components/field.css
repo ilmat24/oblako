@@ -1,0 +1,228 @@
+/* oblako · Field (components/Field.tsx). Every text field is size L, like the main buttons */
+.ob-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ob-fields__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ob-fields__row > :only-child {
+  grid-column: 1 / -1;
+}
+.ob-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ob-field__label {
+  font-size: var(--ob-font-size-md);
+  line-height: 1.428;
+  letter-spacing: -0.006em;
+  font-weight: var(--ob-font-weight-semibold);
+  color: var(--ob-text-secondary);
+}
+.ob-field__optional {
+  float: right;
+  font-weight: var(--ob-font-weight-regular);
+  color: var(--ob-text-muted);
+}
+.ob-field__hint,
+.ob-field__error {
+  font-size: var(--ob-font-size-sm);
+  line-height: 1.4;
+  color: var(--ob-text-muted);
+}
+.ob-field__error {
+  color: var(--ob-text-danger);
+}
+.ob-field__error-note {
+  display: block;
+  color: var(--ob-text-muted);
+}
+.ob-field input,
+.ob-field select,
+.ob-field textarea {
+  width: 100%;
+  min-width: 0;
+  height: var(--ob-size-l);
+  padding: 0 var(--ob-field-px);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-size-l-radius);
+  background: var(--ob-bg-surface);
+  color: var(--ob-text);
+  font: inherit;
+  font-size: var(--ob-size-l-font);
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  outline: none;
+  transition:
+    border-color var(--ob-duration-fast),
+    box-shadow var(--ob-duration-fast);
+}
+/* iOS Safari gives date inputs an intrinsic width (overflows the column)
+   and centres the value: make it a plain block, left-aligned */
+@supports (-webkit-touch-callout: none) {
+  .ob-field input[type="date"] {
+    display: block;
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: left;
+    /* no vertical padding: centre the value by line height */
+    line-height: calc(var(--ob-size-l) - 2px);
+  }
+  .ob-field input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+  }
+}
+.ob-field input::placeholder,
+.ob-field textarea::placeholder {
+  color: var(--ob-text-muted);
+  font-weight: var(--ob-font-weight-regular);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-field input:hover,
+  .ob-field select:hover,
+  .ob-field textarea:hover {
+    border-color: var(--ob-border-accent);
+  }
+}
+/* Focus = darker green border + soft glow, same as Search (no ring around a field) */
+.ob-field input:focus-visible,
+.ob-field select:focus-visible,
+.ob-field textarea:focus-visible {
+  border-color: var(--ob-focus-ring);
+  box-shadow: var(--ob-shadow-focus-accent);
+}
+/* A select picked with the mouse keeps focus, and browsers still call it :focus-visible.
+   Select marks that case with data-pointer, so the green only shows for the keyboard. */
+.ob-field select[data-pointer]:focus-visible {
+  border-color: var(--ob-border);
+  box-shadow: none;
+}
+.ob-field--invalid input,
+.ob-field--invalid input:hover,
+.ob-field--invalid input:focus-visible,
+.ob-field--invalid select,
+.ob-field--invalid textarea {
+  border-color: var(--ob-text-danger);
+}
+/* Select: native list, our caret on the right */
+.ob-field__control {
+  position: relative;
+  display: block;
+}
+.ob-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: calc(var(--ob-field-px) + 16px + var(--ob-space-2));
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.ob-field select:has(option[value=""]:checked) {
+  color: var(--ob-text-muted);
+  font-weight: var(--ob-font-weight-regular);
+}
+.ob-field__caret {
+  position: absolute;
+  top: 50%;
+  right: var(--ob-field-px);
+  translate: 0 -50%;
+  color: var(--ob-text-muted);
+  pointer-events: none;
+}
+.ob-field select:disabled,
+.ob-field textarea:disabled,
+.ob-field input:disabled {
+  opacity: var(--ob-disabled-opacity);
+  cursor: not-allowed;
+}
+/* Textarea: same box, text from the top, grows by hand */
+.ob-field textarea {
+  height: auto;
+  min-height: calc(var(--ob-size-l) * 2);
+  padding: var(--ob-space-3) var(--ob-field-px);
+  resize: vertical;
+}
+@media (max-width: 560px) {
+  .ob-fields__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Slots: the frame moves to a box around the input, icon / controls sit inside it */
+.ob-field__box {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-2);
+  min-height: var(--ob-size-l);
+  padding: 0 var(--ob-space-1) 0 var(--ob-field-px);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-size-l-radius);
+  background: var(--ob-bg-surface);
+  transition:
+    border-color var(--ob-duration-fast),
+    box-shadow var(--ob-duration-fast);
+}
+.ob-field .ob-field__box input {
+  flex: 1;
+  height: calc(var(--ob-size-l) - 2px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-field__box:hover {
+    border-color: var(--ob-border-accent);
+  }
+}
+.ob-field__box:has(input:focus-visible) {
+  border-color: var(--ob-focus-ring);
+  box-shadow: var(--ob-shadow-focus-accent);
+}
+.ob-field--invalid .ob-field__box {
+  border-color: var(--ob-text-danger);
+}
+.ob-field__start {
+  display: inline-flex;
+  flex: none;
+  color: var(--ob-text-muted);
+}
+.ob-field__end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ob-space-1);
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-md);
+}
+/* a Select inside the end slot: compact, no frame of its own */
+/* plain text (a unit) keeps the field's own inner padding; controls hug the edge */
+.ob-field__end:not(:has(button, select, a)) {
+  padding-right: calc(var(--ob-field-px) - var(--ob-space-1));
+}
+.ob-field__end .ob-field {
+  gap: 0;
+}
+.ob-field__end .ob-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* …and its select shrinks to an S grey tile inside the frame */
+.ob-field__end .ob-field select {
+  height: var(--ob-size-s);
+  padding-left: var(--ob-size-s-px);
+  border: 0;
+  border-radius: var(--ob-size-s-radius);
+  background: var(--ob-bg-muted);
+  font-size: var(--ob-size-m-font);
+}

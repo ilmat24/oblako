@@ -1,0 +1,209 @@
+/* oblako · Calendar (components/Calendar.tsx). Day 36, same green as Button primary */
+.ob-cal {
+  --cell: 36px;
+  display: grid;
+  gap: var(--ob-space-2);
+  padding: var(--ob-space-2);
+  color: var(--ob-text);
+}
+.ob-cal__head {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-1);
+  padding-left: var(--ob-space-2);
+}
+.ob-cal__month {
+  flex: 1;
+  font-size: var(--ob-font-size-md);
+  font-weight: var(--ob-font-weight-bold);
+}
+.ob-cal__nav,
+.ob-cal__day,
+.ob-cal__today {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-fast),
+    color var(--ob-duration-fast),
+    transform var(--ob-duration-press) var(--ob-ease-out);
+}
+.ob-cal__nav {
+  display: grid;
+  place-items: center;
+  width: var(--ob-size-s);
+  height: var(--ob-size-s);
+  border-radius: 50%;
+  color: var(--ob-text-muted);
+}
+.ob-cal__grid {
+  border-collapse: separate;
+  border-spacing: 0 2px;
+}
+.ob-cal__grid th {
+  width: var(--cell);
+  height: 24px;
+  padding: 0;
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-xs);
+  font-weight: var(--ob-font-weight-semibold);
+  text-transform: capitalize;
+}
+.ob-cal__grid td {
+  padding: 0;
+}
+.ob-cal__day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: var(--ob-radius-sm);
+  font-size: var(--ob-font-size-md);
+  font-weight: var(--ob-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.ob-cal__day.is-outside {
+  color: var(--ob-text-subtle);
+  font-weight: var(--ob-font-weight-regular);
+}
+/* today: green number + a dot under it */
+.ob-cal__day.is-today {
+  color: var(--ob-text-accent);
+  font-weight: var(--ob-font-weight-bold);
+}
+.ob-cal__day.is-today::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* a period: pale band between the ends */
+.ob-cal__day.is-between {
+  border-radius: 0;
+  background: var(--ob-bg-accent-soft);
+}
+.ob-cal__day.is-selected,
+.ob-cal__day.is-end {
+  background: var(--ob-bg-accent);
+  color: var(--ob-text-on-accent);
+}
+.ob-cal__day:disabled {
+  color: var(--ob-text-disabled);
+  font-weight: var(--ob-font-weight-regular);
+  text-decoration: line-through;
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-cal__nav:hover,
+  .ob-cal__day:not(:disabled, .is-selected, .is-end):hover,
+  .ob-cal__today:not(:disabled):hover {
+    background: var(--ob-bg-muted);
+    color: var(--ob-text);
+  }
+}
+.ob-cal__day:not(:disabled):active,
+.ob-cal__nav:active {
+  transform: scale(0.94);
+}
+.ob-cal__nav:focus-visible,
+.ob-cal__day:focus-visible,
+.ob-cal__today:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 1px;
+}
+.ob-cal__foot {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: var(--ob-space-1);
+  border-top: 1px solid var(--ob-border-subtle);
+}
+.ob-cal__today {
+  height: var(--ob-size-s);
+  padding: 0 var(--ob-space-3);
+  border-radius: var(--ob-size-s-radius);
+  color: var(--ob-text-accent);
+  font-size: var(--ob-font-size-sm);
+  font-weight: var(--ob-font-weight-semibold);
+}
+.ob-cal__today:disabled {
+  color: var(--ob-text-disabled);
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-cal__day:active,
+  .ob-cal__nav:active {
+    transform: none;
+  }
+}
+
+/* DateField on a computer: our text field + the calendar panel under it */
+.ob-date {
+  position: relative;
+}
+.ob-date .ob-field input {
+  padding-right: 44px;
+}
+.ob-date__btn {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--ob-radius-sm);
+  background: none;
+  color: var(--ob-text-muted);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-date__btn:hover {
+    background: var(--ob-bg-muted);
+    color: var(--ob-text);
+  }
+}
+.ob-date__panel {
+  min-width: 0;
+  max-width: none;
+}
+
+/* TimeField list: the same panel as the calendar, a scrolling column of times */
+.ob-time .ob-time__list {
+  min-width: 0;
+  max-width: none;
+  width: 132px;
+  max-height: 264px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ob-time__option {
+  padding: var(--ob-space-2) var(--ob-space-3);
+  border-radius: var(--ob-radius-md);
+  font-size: var(--ob-font-size-md);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ob-time__option.is-active {
+  background: var(--ob-bg-muted);
+}
+.ob-time__option[aria-selected="true"] {
+  font-weight: var(--ob-font-weight-semibold);
+}
+.ob-time__option[aria-selected="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: var(--ob-space-2);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bg-accent);
+  vertical-align: middle;
+}

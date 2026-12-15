@@ -1,0 +1,261 @@
+/*
+ * oblako · tokens
+ *
+ * Two layers:
+ *   1. Palette (--ob-gray-*, --ob-green-*, --ob-red-*) — raw values. Components never use them.
+ *   2. Semantic (--ob-text-*, --ob-bg-*, --ob-border-*, …) — what a value is for. Components use only these.
+ *
+ * To theme another project, override the semantic layer (or swap the palette) in your own :root.
+ * Values match the certificates site 1:1, so switching to oblako changes nothing visually.
+ */
+:root {
+  /* ---------- 1. Palette ---------- */
+  --ob-gray-0: #ffffff;
+  --ob-gray-50: #fafbfd;
+  --ob-gray-100: #f3f4f6;
+  --ob-gray-200: #e4e6eb;
+  --ob-gray-300: #bfc4ce;
+  --ob-gray-400: #8e95a4;
+  --ob-gray-500: #69707d;
+  --ob-gray-800: #1f2737;
+  --ob-gray-900: #111827;
+
+  --ob-green-50: #edfff9;
+  --ob-green-100: #b6f2de;
+  --ob-green-300: #68e0b8;
+  --ob-green-400: #34d399;
+  --ob-green-500: #10b981;
+  --ob-green-600: #0d9a6b;
+  --ob-green-700: #047851;
+
+  --ob-red-50: #fdecec;
+  --ob-red-500: #ef4444;
+  --ob-red-600: #dc2626;
+  --ob-red-200: #f9c4c4;
+  --ob-red-700: #b91c1c;
+
+  /* Added for other products (planner): statuses. The certificates site doesn't use them yet. */
+  --ob-amber-50: #fff6e5;
+  --ob-amber-200: #fcd99a;
+  --ob-amber-500: #f59e0b;
+  --ob-amber-700: #b45309;
+  --ob-blue-50: #eef4ff;
+  --ob-blue-200: #c3d7fe;
+  --ob-blue-500: #3380fc; /* the blue of the kind icons */
+  --ob-blue-700: #1d5fd1;
+
+  /* ---------- 2. Semantic: colour ---------- */
+  /* Text */
+  --ob-text: var(--ob-gray-900); /* main text, headings */
+  --ob-text-secondary: var(--ob-gray-800); /* dense UI text: menu items, table cells */
+  --ob-text-muted: var(--ob-gray-500); /* hints, labels, captions */
+  --ob-text-subtle: var(--ob-gray-400); /* placeholders, disabled */
+  --ob-text-on-accent: var(--ob-gray-0); /* on green / red / dark fills */
+  --ob-text-accent: var(--ob-green-700); /* green text, links in the brand colour */
+  --ob-text-accent-on-dark: var(
+    --ob-green-300
+  ); /* green text on a dark plate: Toast action */
+  --ob-text-success: var(--ob-green-600); /* done, saved */
+  --ob-text-danger: var(--ob-red-500);
+  --ob-text-decor: var(--ob-gray-300); /* separators like the · between meta items */
+
+  /* Backgrounds */
+  --ob-bg-page: var(--ob-gray-100); /* the app canvas */
+  --ob-bg-surface: var(--ob-gray-0); /* cards, panels, dialogs */
+  --ob-bg-subtle: var(--ob-gray-50); /* zebra rows, quiet areas on a surface */
+  --ob-bg-muted: var(--ob-gray-100); /* grey tiles: tertiary buttons, chips on white */
+  --ob-bg-muted-hover: var(--ob-gray-200);
+  --ob-bg-selected: var(
+    --ob-gray-900
+  ); /* selected filter, active count — dark, not green */
+  --ob-bg-accent: var(--ob-green-500); /* the main action */
+  --ob-bg-accent-strong: var(--ob-green-600); /* pressed / checked */
+  --ob-bg-accent-soft: var(--ob-green-50); /* pale green plate */
+  --ob-bg-danger: var(--ob-red-500);
+  --ob-bg-danger-strong: var(--ob-red-600);
+  --ob-bg-danger-soft: var(--ob-red-50);
+  --ob-bg-overlay: rgba(17, 24, 39, 0.5); /* behind dialogs */
+  --ob-bg-glass: rgba(240, 241, 243, 0.86); /* frosted panels */
+  --ob-bg-glass-backdrop: rgba(205, 208, 214, 0.5); /* behind a glass dialog */
+  --ob-bg-hover-tint: rgba(17, 24, 39, 0.07); /* hover on a transparent icon button */
+
+  /* Borders */
+  --ob-border: var(--ob-gray-200); /* default divider and outline */
+  --ob-border-subtle: var(--ob-gray-100); /* lines inside a surface */
+  --ob-border-strong: var(--ob-gray-300); /* inputs, checkboxes */
+  --ob-border-hover: var(--ob-gray-400);
+  --ob-border-accent: var(--ob-green-500);
+  --ob-border-hairline: rgba(17, 24, 39, 0.08); /* 1px inset line on any background */
+
+  /* Status colours — one pattern per state: text / solid bg / soft bg / border.
+     Text on white and on its own soft bg passes 4.5:1. Solid bg takes --ob-text-on-accent,
+     except warning: white on amber is 2.1:1, so it takes --ob-text-on-warning. */
+  --ob-text-on-warning: var(--ob-gray-900);
+  --ob-bg-success: var(--ob-green-500);
+  --ob-bg-success-soft: var(--ob-green-50);
+  --ob-border-success: var(--ob-green-100);
+  --ob-text-warning: var(--ob-amber-700);
+  --ob-bg-warning: var(--ob-amber-500);
+  --ob-bg-warning-soft: var(--ob-amber-50);
+  --ob-border-warning: var(--ob-amber-200);
+  --ob-text-danger-strong: var(--ob-red-700); /* danger text on its soft bg */
+  --ob-border-danger: var(--ob-red-200);
+  --ob-text-info: var(--ob-blue-700);
+  --ob-bg-info: var(--ob-blue-500);
+  --ob-bg-info-soft: var(--ob-blue-50);
+  --ob-border-info: var(--ob-blue-200);
+  /* Neutral state = --ob-text-muted / --ob-bg-muted / --ob-border */
+
+  /* Disabled: controls fade as a whole (opacity), text-only things go subtle */
+  --ob-disabled-opacity: 0.6;
+  --ob-text-disabled: var(--ob-text-subtle);
+  --ob-bg-disabled: var(--ob-gray-100);
+  --ob-border-disabled: var(--ob-gray-200);
+
+  /* Focus */
+  --ob-focus-ring: var(
+    --ob-green-600
+  ); /* keyboard focus: 3.6:1 on white, 3.3:1 on the page grey (WCAG 3:1) */
+  --ob-focus-ring-solid: var(--ob-green-300);
+
+  /* ---------- 2. Semantic: shape ---------- */
+  --ob-radius-xs: 4px; /* tiny marks, badges */
+  --ob-radius-sm: 8px; /* small buttons, inputs S */
+  --ob-radius-md: 10px; /* buttons, inputs */
+  --ob-radius-lg: 12px; /* cards, popovers */
+  --ob-radius-xl: 14px; /* panels */
+  --ob-radius-2xl: 16px; /* large cards */
+  --ob-radius-3xl: 20px; /* dialogs */
+  --ob-radius-4xl: 24px; /* sheets */
+  --ob-radius-full: 999px; /* pills, counters */
+
+  /* ---------- 2. Semantic: elevation ---------- */
+  --ob-shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.08); /* resting controls */
+  --ob-shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.08); /* raised tiles */
+  --ob-shadow-md: 0 4px 14px rgba(17, 24, 39, 0.08); /* popovers, menus */
+  --ob-shadow-lg: 0 8px 24px rgba(17, 24, 39, 0.08); /* floating panels */
+  --ob-shadow-xl: 0 24px 80px rgba(15, 20, 40, 0.3); /* dialogs */
+  --ob-shadow-glass:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(17, 24, 39, 0.05),
+    0 30px 80px -20px rgba(17, 24, 39, 0.28); /* glass dialog */
+  --ob-shadow-inset-card:
+    0 0 0 1px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.05); /* white card inside glass */
+  --ob-ledge-on-accent: rgba(0, 0, 0, 0.15); /* 3D ledge under coloured buttons */
+  --ob-shadow-pill:
+    0 1px 2px rgba(17, 24, 39, 0.06), 0 0 8px 2px rgba(0, 0, 0, 0.02); /* sliding pill in a segmented */
+  --ob-shadow-floating:
+    0 0 0 1px rgba(17, 24, 39, 0.04), 0 6px 18px rgba(17, 24, 39, 0.08); /* floating bar */
+  --ob-shadow-focus-accent-strong: 0 0 0 3px rgba(16, 185, 129, 0.18); /* focused checkbox */
+  --ob-shadow-focus-accent: 0 0 0 3px rgba(16, 185, 129, 0.14); /* focused green field */
+
+  /* ---------- 2. Semantic: type ---------- */
+  --ob-font: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ob-font-size-2xs: 11px;
+  --ob-font-size-xs: 12px; /* captions, counters */
+  --ob-font-size-sm: 13px; /* secondary text, tables */
+  --ob-font-size-md: 14px; /* body, buttons */
+  --ob-font-size-lg: 16px; /* large buttons, lead text */
+  --ob-font-size-xl: 18px; /* section titles */
+  --ob-font-size-title: 20px; /* dialog titles */
+  --ob-font-size-2xl: 24px; /* page titles */
+  --ob-font-weight-regular: 400;
+  --ob-font-weight-medium: 500;
+  --ob-font-weight-semibold: 600;
+  --ob-font-weight-bold: 700;
+  --ob-font-weight-black: 800;
+  --ob-line-height-none: 1; /* one-line labels, logos */
+  --ob-line-height-tight: 1.25; /* titles */
+  --ob-line-height-snug: 1.4; /* UI text, menus */
+  --ob-line-height-normal: 1.5; /* paragraphs */
+  --ob-letter-spacing-tight: -0.011em; /* titles 18+ */
+  --ob-letter-spacing-snug: -0.006em; /* body 14–16 */
+  --ob-letter-spacing-wide: 0.02em; /* tiny caps, counters */
+  --ob-letter-spacing-brand: -0.05em; /* product name next to the logo */
+
+  /* ---------- 2. Semantic: control sizes ----------
+     One size = height + text + radius + side padding, always together. Buttons, fields,
+     search, switches and icon buttons each take one of these. Every control is 600. */
+  --ob-size-s: 32px;
+  --ob-size-s-font: var(--ob-font-size-sm);
+  --ob-size-s-radius: var(--ob-radius-sm);
+  --ob-size-s-px: 12px;
+  --ob-size-m: 40px;
+  --ob-size-m-font: var(--ob-font-size-md);
+  --ob-size-m-radius: var(--ob-radius-md);
+  --ob-size-m-px: 16px;
+  --ob-size-l: 48px; /* main actions and every text field */
+  --ob-size-l-font: var(--ob-font-size-lg);
+  --ob-size-l-radius: var(--ob-radius-lg);
+  --ob-size-l-px: 20px;
+  --ob-field-px: 12px; /* text inset inside fields, any size */
+  --ob-control-weight: var(--ob-font-weight-semibold);
+
+  /* ---------- 2. Semantic: motion ---------- */
+  --ob-ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* enter, press */
+  --ob-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* move on screen */
+  --ob-duration-instant: 120ms; /* checkbox tick, tiny state flips */
+  --ob-duration-fast: 150ms; /* hover, colour, closing popovers and dialogs */
+  --ob-duration-press: 160ms; /* scale on press and its release */
+  --ob-duration-move: 180ms; /* things sliding on screen: segmented pill, tab underline */
+  --ob-duration-base: 200ms; /* opening dialogs and their backdrop */
+  --ob-duration-slow: 300ms; /* ceiling for UI; only big sheets may take longer */
+
+  /* ---------- 2. Semantic: layout ----------
+     Spacing steps (4-based), page gutters and the app header. Breakpoints: 900 (tablet:
+     the header's centre drops to its own row, gutters 12) and 600 (phone: page links move
+     into the account menu, smaller brand). CSS can't read variables in media queries, so
+     the two numbers live here as a rule and the values below switch at them. */
+  --ob-space-0-5: 2px; /* hairline gaps: badge ↔ text */
+  --ob-space-1: 4px;
+  --ob-space-1-5: 6px; /* tight rows: icon ↔ label in S */
+  --ob-space-2: 8px;
+  --ob-space-2-5: 10px; /* dense cells: table cells, compact panels */
+  --ob-space-3: 12px;
+  --ob-space-4: 16px;
+  --ob-space-5: 20px;
+  --ob-space-6: 24px;
+  --ob-space-8: 32px;
+  --ob-space-10: 40px;
+  --ob-space-12: 48px; /* between page sections */
+  --ob-space-16: 64px; /* empty states, big breaks */
+  --ob-content-max: 1200px; /* readable width of a page's content */
+  --ob-section-gap: var(--ob-space-8); /* between blocks on a page */
+  --ob-page-gutter: var(--ob-space-5); /* page edge → header and content */
+  --ob-content-top: var(--ob-space-5); /* header → first content block */
+  --ob-header-pad-top: var(--ob-space-3);
+  --ob-header-pad-bottom: var(--ob-space-3);
+  --ob-header-gap: var(--ob-space-4); /* brand ↔ centre ↔ end */
+  --ob-header-row-gap: var(--ob-space-3); /* tablet: centre row under brand */
+  --ob-header-tools-gap: var(--ob-space-2); /* between links, tools and the avatar */
+  --ob-brand-logo: 30px; /* logo width */
+  --ob-brand-font: 25px; /* product name next to the logo */
+  --ob-brand-gap: 9px;
+
+  /* ---------- 2. Semantic: layers ----------
+     Higher number = on top. Use these, not ad-hoc numbers. */
+  --ob-z-raised: 2; /* selected pill over siblings */
+  --ob-z-sticky: 10; /* sticky headers, table heads */
+  --ob-z-dropdown: 100; /* menus, popovers, selects */
+  --ob-z-overlay: 900; /* backdrop under a modal or drawer */
+  --ob-z-modal: 1000;
+  --ob-z-toast: 1100;
+  --ob-z-tooltip: 1200;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --ob-page-gutter: var(--ob-space-3);
+    --ob-content-top: var(--ob-space-3);
+    --ob-header-pad-bottom: 0px;
+    --ob-header-gap: var(--ob-space-2);
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --ob-header-tools-gap: var(--ob-space-1-5);
+    --ob-brand-logo: 28px;
+    --ob-brand-font: 22px;
+    --ob-brand-gap: 8px;
+  }
+}

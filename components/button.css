@@ -1,0 +1,132 @@
+/* ---------- oblako · Button (components/Button.tsx). Size = the --ob-size-* preset ---------- */
+.ob-btn {
+  --h: var(--ob-size-l);
+  --r: var(--ob-size-l-radius);
+  --px: var(--ob-size-l-px);
+  --fs: var(--ob-size-l-font);
+  --ledge: 4px;
+  --ledge-color: var(--ob-ledge-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--h);
+  padding: 0 var(--px);
+  border: 0;
+  border-radius: var(--r);
+  font: inherit;
+  font-size: var(--fs);
+  font-weight: var(--ob-control-weight);
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-fast),
+    box-shadow var(--ob-duration-fast),
+    transform var(--ob-duration-press) var(--ob-ease-out);
+}
+.ob-btn__icon {
+  display: grid;
+  place-items: center;
+  margin-left: -2px;
+}
+.ob-btn--m {
+  --h: var(--ob-size-m);
+  --r: var(--ob-size-m-radius);
+  --px: var(--ob-size-m-px);
+  --fs: var(--ob-size-m-font);
+  --ledge: 3.2px;
+}
+.ob-btn--s {
+  --h: var(--ob-size-s);
+  --r: var(--ob-size-s-radius);
+  --px: var(--ob-size-s-px);
+  --fs: var(--ob-size-s-font);
+  --ledge: 2.5px;
+}
+/* primary + secondary: 3D, a ledge underneath that disappears on press (same trick as .btn) */
+.ob-btn--primary,
+.ob-btn--secondary {
+  padding-bottom: var(--ledge);
+  box-shadow: 0 calc(-1 * var(--ledge)) 0 0 var(--ledge-color) inset;
+}
+.ob-btn--primary:not(:disabled):active,
+.ob-btn--secondary:not(:disabled):active {
+  margin-top: var(--ledge);
+  height: calc(var(--h) - var(--ledge));
+  padding-bottom: 0;
+  box-shadow: none;
+}
+.ob-btn--primary {
+  background: var(--ob-bg-accent);
+  color: var(--ob-text-on-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-btn--primary:hover:not(:disabled) {
+    background: var(--ob-bg-accent-strong);
+  }
+}
+.ob-btn--secondary {
+  --ledge-color: var(--ob-border);
+  border: 1px solid var(--ob-border);
+  background: var(--ob-bg-surface);
+  color: var(--ob-text-secondary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-btn--secondary:hover:not(:disabled) {
+    background: var(--ob-bg-muted);
+  }
+}
+/* tertiary + danger: flat tile that shrinks a little on press (same as .text-btn) */
+.ob-btn--tertiary:not(:disabled):active,
+.ob-btn--danger:not(:disabled):active {
+  transform: scale(0.97);
+}
+.ob-btn--tertiary {
+  background: var(--ob-bg-surface);
+  color: var(--ob-text);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-btn--tertiary:hover:not(:disabled) {
+    box-shadow: var(--ob-shadow-md);
+  }
+}
+/* On a white surface (dialog, table) the white tile would vanish, so it turns grey */
+.ob-on-white .ob-btn--tertiary {
+  background: var(--ob-bg-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-on-white .ob-btn--tertiary:hover:not(:disabled) {
+    background: var(--ob-bg-muted-hover);
+    box-shadow: none;
+  }
+}
+.ob-btn--danger {
+  background: var(--ob-bg-danger);
+  color: var(--ob-text-on-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-btn--danger:hover:not(:disabled) {
+    background: var(--ob-bg-danger-strong);
+  }
+}
+.ob-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Disabled because work is in progress, not because something is missing */
+.ob-btn:disabled[aria-busy="true"] {
+  cursor: progress;
+}
+.ob-btn:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-btn--tertiary:not(:disabled):active,
+  .ob-btn--danger:not(:disabled):active {
+    transform: none;
+  }
+}

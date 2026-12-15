@@ -1,0 +1,14 @@
+/* oblako · fonts — Nunito Sans, the only typeface of the kit.
+   Needs the package: npm install @fontsource/nunito-sans
+   Import once at the app root, before oblako.css. Latin + Cyrillic, the weights the
+   tokens use: 400 regular, 500 medium, 600 semibold (every control), 700 bold, 800 black. */
+@import "@fontsource/nunito-sans/latin-400.css";
+@import "@fontsource/nunito-sans/cyrillic-400.css";
+@import "@fontsource/nunito-sans/latin-500.css";
+@import "@fontsource/nunito-sans/cyrillic-500.css";
+@import "@fontsource/nunito-sans/latin-600.css";
+@import "@fontsource/nunito-sans/cyrillic-600.css";
+@import "@fontsource/nunito-sans/latin-700.css";
+@import "@fontsource/nunito-sans/cyrillic-700.css";
+@import "@fontsource/nunito-sans/latin-800.css";
+@import "@fontsource/nunito-sans/cyrillic-800.css";

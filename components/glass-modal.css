@@ -1,0 +1,145 @@
+/* ---------- Glass modal (components/GlassModal.tsx) ---------- */
+.gm {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  padding: 0 8px 8px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--ob-bg-glass);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow: var(--ob-shadow-glass);
+  color: var(--ob-text);
+  overflow: visible;
+  transition:
+    opacity var(--ob-duration-base) var(--ob-ease-out),
+    transform var(--ob-duration-base) var(--ob-ease-out);
+}
+@starting-style {
+  .gm[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.gm[data-closing] {
+  opacity: 0;
+  transform: scale(0.98);
+  transition-duration: var(--ob-duration-fast);
+}
+.gm::backdrop {
+  background: var(--ob-bg-glass-backdrop);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  transition: opacity var(--ob-duration-base) var(--ob-ease-out);
+}
+@starting-style {
+  .gm[open]::backdrop {
+    opacity: 0;
+  }
+}
+.gm[data-closing]::backdrop {
+  opacity: 0;
+  transition-duration: var(--ob-duration-fast);
+}
+.gm__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 4px 0 12px;
+}
+.gm__icon {
+  display: grid;
+  place-items: center;
+  color: var(--ob-text-muted);
+}
+.gm__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--ob-font-size-md);
+  font-weight: var(--ob-font-weight-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ob-text-secondary);
+}
+.gm__close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ob-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-fast) ease,
+    color var(--ob-duration-fast) ease,
+    transform var(--ob-duration-press) var(--ob-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gm__close:hover {
+    background: var(--ob-bg-hover-tint);
+    color: var(--ob-text);
+  }
+}
+/* 30px to the eye, 44px to a finger */
+.gm__close {
+  position: relative;
+}
+.gm__close::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+.gm__close:active {
+  transform: scale(0.94);
+}
+.gm__close:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 1px;
+}
+.gm__body {
+  max-width: 100%;
+  padding: 12px;
+  border-radius: var(--ob-radius-2xl);
+  background: var(--ob-bg-surface);
+  box-shadow: var(--ob-shadow-inset-card);
+}
+.gm__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 4px 0 12px;
+  font-size: var(--ob-font-size-sm);
+  color: var(--ob-text-muted);
+}
+.gm__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.gm__meta span + span::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--ob-text-decor);
+}
+.gm__actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm {
+    transition: opacity var(--ob-duration-fast) ease;
+  }
+  @starting-style {
+    .gm[open] {
+      transform: none;
+    }
+  }
+}

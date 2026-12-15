@@ -1,0 +1,117 @@
+/* oblako · Search (components/Search.tsx). Size L (a page's filter row, like the fields)
+   or M (inside popovers) */
+.ob-search {
+  --h: var(--ob-size-m);
+  --r: var(--ob-size-m-radius);
+  --fs: var(--ob-size-m-font);
+  --icon: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--h);
+  padding: 0 var(--ob-field-px);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--r);
+  background: var(--ob-bg-surface);
+  color: var(--ob-text-muted);
+  font-size: var(--fs);
+  transition:
+    border-color var(--ob-duration-fast),
+    box-shadow var(--ob-duration-fast);
+}
+.ob-search--l {
+  --h: var(--ob-size-l);
+  --r: var(--ob-size-l-radius);
+  --fs: var(--ob-size-l-font);
+  --icon: 20px;
+}
+.ob-search--subtle {
+  background: var(--ob-bg-subtle);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-search--subtle:hover {
+    border-color: var(--ob-border-accent);
+  }
+}
+.ob-search svg {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+}
+/* The loupe follows --icon (16 in M, 20 in L): tell the icon its size to keep a 1.5px line */
+.ob-search > .ob-icon[data-size] {
+  --ob-icon-s: var(--icon);
+}
+.ob-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ob-text);
+  font: inherit;
+  font-size: var(--fs);
+  letter-spacing: -0.011em;
+}
+.ob-search input::placeholder {
+  color: var(--ob-text-muted);
+}
+.ob-search:focus-within {
+  border-color: var(--ob-focus-ring);
+  box-shadow: var(--ob-shadow-focus-accent);
+}
+
+/* Our own «×» instead of the browser's (Chrome only, looks different everywhere) */
+.ob-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.ob-search__clear {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ob-radius-full);
+  background: none;
+  color: var(--ob-text-muted);
+  cursor: pointer;
+  transition:
+    color var(--ob-duration-fast),
+    background-color var(--ob-duration-fast),
+    transform var(--ob-duration-press) var(--ob-ease-out);
+}
+/* 44px to tap, 24px to see */
+.ob-search__clear::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+.ob-search__clear svg {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-search__clear:hover {
+    background: var(--ob-bg-hover-tint);
+    color: var(--ob-text);
+  }
+}
+.ob-search__clear:active {
+  transform: scale(0.9);
+}
+.ob-search__clear:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-search__clear:active {
+    transform: none;
+  }
+}

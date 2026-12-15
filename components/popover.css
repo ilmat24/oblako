@@ -1,0 +1,51 @@
+/* ---------- Popover (components/Popover.tsx) — the site's account menu / column filter panel ---------- */
+.ob-popover {
+  position: relative;
+  display: inline-block;
+}
+.ob-popover__panel {
+  position: absolute;
+  top: calc(100% + var(--ob-space-2));
+  z-index: var(--ob-z-dropdown);
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  max-width: min(320px, calc(100vw - 2 * var(--ob-page-gutter)));
+  width: max-content;
+  padding: var(--ob-space-1);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius-lg);
+  background: var(--ob-bg-surface);
+  box-shadow: var(--ob-shadow-lg);
+  color: var(--ob-text);
+  text-align: left;
+  font-weight: var(--ob-font-weight-regular);
+  white-space: normal;
+  transition:
+    opacity var(--ob-duration-fast) var(--ob-ease-out),
+    transform var(--ob-duration-fast) var(--ob-ease-out);
+}
+.ob-popover__panel--start {
+  left: 0;
+  transform-origin: top left;
+}
+.ob-popover__panel--end {
+  right: 0;
+  transform-origin: top right;
+}
+@starting-style {
+  .ob-popover__panel {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-popover__panel {
+    transition: opacity var(--ob-duration-fast) ease;
+  }
+  @starting-style {
+    .ob-popover__panel {
+      transform: none;
+    }
+  }
+}

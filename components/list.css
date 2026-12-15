@@ -1,0 +1,134 @@
+/* ---------- List + ListItem (components/ListItem.tsx) ---------- */
+.ob-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ob-list-item {
+  /* height of the title's first line: side slots centre on it */
+  --ob-list-line: calc(var(--ob-font-size-md) * var(--ob-line-height-snug));
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ob-space-3);
+  min-height: 44px;
+  /* 12 + one line (~20) + 12 = 44: a one-line row is exactly a finger tall */
+  padding: var(--ob-space-3);
+  border-radius: var(--ob-radius-md);
+  color: var(--ob-text);
+  transition: background-color var(--ob-duration-fast) ease;
+}
+/* Side slots sit above the stretched title, so their own controls stay clickable */
+.ob-list-item__start,
+.ob-list-item__end {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ob-space-2);
+  min-height: var(--ob-list-line);
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-sm);
+}
+/* Checkbox, icon, time: on the title's first line. Avatar, chevron, button: on the row's middle */
+.ob-list-item__start--center,
+.ob-list-item__end--center {
+  align-self: center;
+}
+.ob-list-item__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ob-space-0-5);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.ob-list-item--action .ob-list-item__main {
+  cursor: pointer;
+}
+/* the title's button / link covers the whole row */
+.ob-list-item--action .ob-list-item__main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.ob-list-item__main:focus-visible {
+  outline: none;
+}
+.ob-list-item__main:focus-visible::after {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: -2px;
+}
+.ob-list-item__title {
+  font-size: var(--ob-font-size-md);
+  line-height: var(--ob-line-height-snug);
+  font-weight: var(--ob-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+.ob-list-item__meta {
+  overflow: hidden;
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-sm);
+  line-height: var(--ob-line-height-snug);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-list-item--action:hover {
+    background: var(--ob-bg-muted);
+  }
+  .ob-list-item--current.ob-list-item--action:hover {
+    background: var(--ob-bg-muted-hover);
+  }
+}
+/* a press on the row (not on its checkbox) shows it was heard */
+.ob-list-item--action:has(.ob-list-item__main:active) {
+  background: var(--ob-bg-muted);
+}
+.ob-list-item--current {
+  background: var(--ob-bg-muted);
+}
+/* Done: struck-through grey title, the row still works (to open or untick) */
+.ob-list-item__title {
+  transition: color var(--ob-duration-fast) ease;
+}
+.ob-list-item--done .ob-list-item__title {
+  color: var(--ob-text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.ob-list-item--disabled {
+  color: var(--ob-text-disabled);
+}
+.ob-list-item--disabled .ob-list-item__meta {
+  color: var(--ob-text-disabled);
+}
+
+/* Divided: lines between rows, square corners */
+.ob-list--divided {
+  gap: 0;
+}
+.ob-list--divided > .ob-list-item {
+  border-radius: 0;
+}
+.ob-list--divided > .ob-list-item + .ob-list-item {
+  border-top: 1px solid var(--ob-border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-list-item {
+    transition: none;
+  }
+}

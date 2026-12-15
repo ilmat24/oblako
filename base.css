@@ -1,0 +1,25 @@
+/* oblako · base — page defaults for a new project: the kit's font, text colour and page
+   background, and form controls that inherit the font. Import once after oblako.css.
+   (The certificates site has its own copy of these rules in index.css.) */
+:root {
+  color-scheme: light;
+  font-family: var(--ob-font);
+  color: var(--ob-text);
+  background: var(--ob-bg-page);
+  -webkit-text-size-adjust: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}

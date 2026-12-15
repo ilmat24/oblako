@@ -1,0 +1,52 @@
+/* ---------- EmptyState (components/EmptyState.tsx) ---------- */
+.ob-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--ob-text);
+}
+.ob-empty--s {
+  gap: var(--ob-space-1);
+  padding: var(--ob-space-6) var(--ob-space-4);
+}
+.ob-empty--m {
+  gap: var(--ob-space-2);
+  padding: var(--ob-space-16) var(--ob-space-6);
+}
+.ob-empty__icon {
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--ob-space-2);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bg-muted);
+  color: var(--ob-text-muted);
+}
+.ob-empty--s .ob-empty__icon {
+  width: 40px;
+  height: 40px;
+}
+.ob-empty--m .ob-empty__icon {
+  width: 56px;
+  height: 56px;
+}
+.ob-empty__title {
+  margin: 0;
+  font-weight: var(--ob-font-weight-semibold);
+}
+.ob-empty--s .ob-empty__title {
+  font-size: var(--ob-font-size-md);
+}
+.ob-empty--m .ob-empty__title {
+  font-size: var(--ob-font-size-lg);
+}
+.ob-empty__text {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-sm);
+  line-height: var(--ob-line-height-normal);
+}
+.ob-empty__action {
+  margin-top: var(--ob-space-3);
+}

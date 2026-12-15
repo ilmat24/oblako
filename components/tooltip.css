@@ -1,0 +1,52 @@
+/* ---------- Tooltip (components/Tooltip.tsx) ---------- */
+.ob-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+.ob-tooltip__bubble {
+  position: absolute;
+  left: 50%;
+  z-index: var(--ob-z-toast);
+  width: max-content;
+  max-width: 240px;
+  padding: var(--ob-space-1) var(--ob-space-2);
+  border-radius: var(--ob-radius-sm);
+  background: var(--ob-bg-selected);
+  color: var(--ob-text-on-accent);
+  font-size: var(--ob-font-size-xs);
+  font-weight: var(--ob-font-weight-semibold);
+  line-height: var(--ob-line-height-snug);
+  pointer-events: none;
+  translate: -50% 0;
+  transition:
+    opacity 125ms var(--ob-ease-out),
+    scale 125ms var(--ob-ease-out);
+}
+.ob-tooltip__bubble--top {
+  bottom: calc(100% + var(--ob-space-1-5));
+  transform-origin: bottom center;
+}
+.ob-tooltip__bubble--bottom {
+  top: calc(100% + var(--ob-space-1-5));
+  transform-origin: top center;
+}
+@starting-style {
+  .ob-tooltip__bubble {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+/* the next tooltip in a row appears at once */
+.ob-tooltip__bubble.is-instant {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-tooltip__bubble {
+    transition: opacity 125ms ease;
+  }
+  @starting-style {
+    .ob-tooltip__bubble {
+      scale: 1;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+/* oblako · DateField / DateRange (components/DateField.tsx). The field itself is .ob-field */
+.ob-date-range {
+  display: grid;
+  gap: var(--ob-space-3);
+}
+.ob-date-range__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ob-space-3);
+}
+.ob-date-range__summary {
+  margin: 0;
+  font-size: var(--ob-font-size-sm);
+  line-height: var(--ob-line-height-snug);
+  color: var(--ob-text-muted);
+}

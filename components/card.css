@@ -1,0 +1,107 @@
+/* ---------- Card (components/Card.tsx) ---------- */
+.ob-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-3);
+  min-width: 0;
+  border-radius: var(--ob-radius-2xl);
+  color: var(--ob-text);
+  transition:
+    box-shadow var(--ob-duration-fast) ease,
+    transform var(--ob-duration-fast) var(--ob-ease-out);
+}
+.ob-card--m {
+  padding: var(--ob-space-4);
+}
+.ob-card--l {
+  padding: var(--ob-space-6);
+}
+.ob-card--surface {
+  background: var(--ob-bg-surface);
+}
+.ob-card--muted {
+  background: var(--ob-bg-muted);
+}
+.ob-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ob-space-3);
+}
+.ob-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-0-5);
+  min-width: 0;
+}
+.ob-card__title {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ob-font-size-lg);
+  font-weight: var(--ob-font-weight-semibold);
+  line-height: var(--ob-line-height-tight);
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ob-card__meta {
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-sm);
+}
+.ob-card__end {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ob-space-2);
+}
+.ob-card__body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+/* Clickable card: the title covers the card; buttons inside sit above it */
+.ob-card--action .ob-card__hit {
+  cursor: pointer;
+}
+.ob-card--action .ob-card__hit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+.ob-card--action .ob-card__body {
+  pointer-events: none;
+}
+.ob-card--action .ob-card__body :is(a, button, input, select, textarea, label) {
+  pointer-events: auto;
+}
+.ob-card__hit:focus-visible {
+  outline: none;
+}
+.ob-card__hit:focus-visible::after {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-card--action:hover {
+    box-shadow: var(--ob-shadow-sm);
+  }
+}
+.ob-card--action:has(.ob-card__hit:active) {
+  transform: scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-card {
+    transition: box-shadow var(--ob-duration-fast) ease;
+  }
+  .ob-card--action:has(.ob-card__hit:active) {
+    transform: none;
+  }
+}

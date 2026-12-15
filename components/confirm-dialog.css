@@ -1,0 +1,90 @@
+/* ---------- ConfirmDialog (components/ConfirmDialog.tsx) — the site's «delete» window ---------- */
+.ob-confirm {
+  width: min(420px, calc(100vw - 2 * var(--ob-space-4)));
+  max-width: none;
+  max-height: none;
+  padding: var(--ob-space-6);
+  border: 0;
+  border-radius: var(--ob-radius-3xl);
+  background: var(--ob-bg-surface);
+  box-shadow: var(--ob-shadow-xl);
+  color: var(--ob-text);
+  transition:
+    opacity var(--ob-duration-base) var(--ob-ease-out),
+    transform var(--ob-duration-base) var(--ob-ease-out);
+}
+@starting-style {
+  .ob-confirm[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.ob-confirm[data-closing] {
+  opacity: 0;
+  transform: scale(0.98);
+  transition-duration: var(--ob-duration-fast);
+}
+.ob-confirm::backdrop {
+  background: var(--ob-bg-overlay);
+  transition: opacity var(--ob-duration-base) var(--ob-ease-out);
+}
+@starting-style {
+  .ob-confirm[open]::backdrop {
+    opacity: 0;
+  }
+}
+.ob-confirm[data-closing]::backdrop {
+  opacity: 0;
+  transition-duration: var(--ob-duration-fast);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-confirm {
+    transition: opacity var(--ob-duration-fast) ease;
+  }
+  @starting-style {
+    .ob-confirm[open] {
+      transform: none;
+    }
+  }
+}
+.ob-confirm__title {
+  margin: 0 0 var(--ob-space-4);
+  font-size: var(--ob-font-size-title);
+  font-weight: var(--ob-font-weight-black);
+}
+.ob-confirm__subject {
+  display: flex;
+  align-items: center;
+  gap: var(--ob-space-3);
+  padding: var(--ob-space-3);
+  border-radius: var(--ob-radius-lg);
+  background: var(--ob-bg-muted);
+}
+.ob-confirm__subject-text {
+  min-width: 0;
+}
+.ob-confirm__name {
+  font-weight: var(--ob-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+.ob-confirm__sub {
+  font-size: var(--ob-font-size-sm);
+  color: var(--ob-text-muted);
+}
+.ob-confirm__hint {
+  margin: 14px 0 0;
+  font-size: var(--ob-font-size-md);
+  line-height: 1.45;
+  color: var(--ob-text-muted);
+}
+.ob-confirm__error {
+  margin: 10px 0 0;
+  font-size: var(--ob-font-size-md);
+  color: var(--ob-text-danger);
+}
+.ob-confirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ob-space-2);
+  margin-top: var(--ob-space-5);
+}

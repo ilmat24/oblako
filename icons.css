@@ -1,0 +1,18 @@
+/* oblako · Icon (icons.tsx). Phosphor Regular draws filled outlines with a line of size/16 px
+   (1 in 16, 1.25 in 20). Stroking the outline in the same colour adds the rest, so the line is
+   1.5px on screen — the stem of Nunito Sans 600. The stroke doesn't scale with the svg, so it
+   only needs the size the icon is drawn at: --ob-icon-s. Something that resizes an icon in CSS
+   sets --ob-icon-s to the new size (see search.css). */
+.ob-icon {
+  --ob-icon-s: 16px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: calc(1.5px - var(--ob-icon-s) / 16);
+  stroke-linejoin: round;
+}
+.ob-icon[data-size="20"] {
+  --ob-icon-s: 20px;
+}
+.ob-icon * {
+  vector-effect: non-scaling-stroke;
+}

@@ -1,0 +1,80 @@
+/* oblako · Badge (components/Badge.tsx) — news-hero__badge, col-filter__count, stats__kind-count */
+.ob-badge {
+  display: inline-block;
+  border-radius: var(--ob-radius-full);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.ob-badge--accent {
+  padding: 2px 8px;
+  background: var(--ob-bg-accent);
+  color: var(--ob-text-on-accent);
+  font-size: var(--ob-font-size-xs);
+  font-weight: var(--ob-font-weight-bold);
+}
+.ob-badge--count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: var(--ob-bg-accent);
+  color: var(--ob-text-on-accent);
+  font-size: var(--ob-font-size-2xs);
+  font-weight: var(--ob-font-weight-bold);
+  line-height: 18px;
+}
+.ob-badge--neutral,
+.ob-badge--dark {
+  min-width: 30px;
+  padding: 5px 9px;
+  border: 3px solid var(--ob-bg-page);
+  font-size: var(--ob-font-size-sm);
+  font-weight: var(--ob-font-weight-black);
+  line-height: 1;
+  transition:
+    background-color var(--ob-duration-fast),
+    color var(--ob-duration-fast);
+}
+.ob-badge--neutral {
+  background: var(--ob-bg-muted-hover);
+  color: var(--ob-text-muted);
+}
+.ob-badge--dark {
+  background: var(--ob-bg-selected);
+  color: var(--ob-text-on-accent);
+}
+
+/* Status: a word on a soft plate (project status, task state). Text tones pass 4.5:1 on their plate */
+.ob-badge--success,
+.ob-badge--warning,
+.ob-badge--danger,
+.ob-badge--info,
+.ob-badge--muted {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-1);
+  padding: var(--ob-space-0-5) var(--ob-space-2);
+  font-size: var(--ob-font-size-xs);
+  font-weight: var(--ob-font-weight-semibold);
+  line-height: 1.5;
+}
+.ob-badge--success {
+  background: var(--ob-bg-success-soft);
+  color: var(--ob-text-accent);
+}
+.ob-badge--warning {
+  background: var(--ob-bg-warning-soft);
+  color: var(--ob-text-warning);
+}
+.ob-badge--danger {
+  background: var(--ob-bg-danger-soft);
+  color: var(--ob-text-danger-strong);
+}
+.ob-badge--info {
+  background: var(--ob-bg-info-soft);
+  color: var(--ob-text-info);
+}
+.ob-badge--muted {
+  background: var(--ob-bg-muted);
+  color: var(--ob-text-secondary);
+}

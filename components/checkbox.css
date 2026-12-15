@@ -1,0 +1,87 @@
+/* oblako · Checkbox (components/Checkbox.tsx) — solid green when checked, white tick (decided 15.12) */
+.ob-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: var(--ob-radius-md);
+  font-size: var(--ob-font-size-md);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-check:hover {
+    background: var(--ob-bg-muted);
+  }
+}
+.ob-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--ob-border-strong);
+  border-radius: 5px;
+  background: var(--ob-bg-surface) center / 14px no-repeat;
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-instant) ease,
+    border-color var(--ob-duration-instant) ease,
+    transform var(--ob-duration-instant) var(--ob-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-check:hover input:not(:checked):not(:disabled) {
+    border-color: var(--ob-border-hover);
+  }
+}
+.ob-check input:checked {
+  border-color: var(--ob-bg-accent);
+  background-color: var(--ob-bg-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+/* a press shows it was heard */
+.ob-check:active input:not(:disabled) {
+  transform: scale(0.94);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-check:active input {
+    transform: none;
+  }
+}
+.ob-check input:focus-visible {
+  outline: none;
+  border-color: var(--ob-border-accent);
+  box-shadow: var(--ob-shadow-focus-accent-strong);
+}
+.ob-check__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ob-check__sub {
+  margin-left: 12px;
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-xs);
+}
+
+/* Bare box: no row padding or hover plate, the 18px box with a 32px hit area around it */
+.ob-check--bare {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  background: none;
+}
+.ob-check--bare::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-check--bare:hover {
+    background: none;
+  }
+}

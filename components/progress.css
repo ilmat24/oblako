@@ -1,0 +1,43 @@
+/* ---------- Progress (components/Progress.tsx) ---------- */
+.ob-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-1-5);
+  min-width: 0;
+}
+.ob-progress__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ob-space-3);
+  font-size: var(--ob-font-size-sm);
+}
+.ob-progress__label {
+  color: var(--ob-text-secondary);
+  font-weight: var(--ob-font-weight-semibold);
+}
+.ob-progress__value {
+  color: var(--ob-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ob-progress__track {
+  overflow: hidden;
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bg-muted);
+}
+.ob-progress--s .ob-progress__track {
+  height: 4px;
+}
+.ob-progress--m .ob-progress__track {
+  height: 8px;
+}
+.ob-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ob-bg-accent);
+  transition: width var(--ob-duration-slow) var(--ob-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-progress__fill {
+    transition: none;
+  }
+}

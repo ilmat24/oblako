@@ -1,0 +1,70 @@
+/* oblako · Tabs (components/Tabs.tsx) — the help panel's .help__tab */
+.ob-tabs {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--ob-border);
+}
+.ob-tabs--wide {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0;
+}
+.ob-tabs__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0.25rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--ob-text-muted);
+  font: inherit;
+  font-size: var(--ob-font-size-md);
+  line-height: 1.428;
+  letter-spacing: -0.006em;
+  font-weight: var(--ob-font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--ob-duration-fast) ease;
+}
+.ob-tabs__tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0.25rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: transparent;
+  transition:
+    background-color var(--ob-duration-fast) ease,
+    opacity var(--ob-duration-fast) ease;
+}
+.ob-tabs__tab[aria-selected="true"] {
+  color: var(--ob-text);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-tabs__tab:hover {
+    color: var(--ob-text);
+  }
+}
+.ob-tabs__tab[aria-selected="true"]::after {
+  background-color: var(--ob-bg-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-tabs__tab:hover:not([aria-selected="true"])::after {
+    background-color: var(--ob-bg-accent);
+    opacity: 0.3;
+  }
+}
+.ob-tabs__tab:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--ob-radius-xs);
+}
+.ob-tabs__icon {
+  display: grid;
+  place-items: center;
+}
