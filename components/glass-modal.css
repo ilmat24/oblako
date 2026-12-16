@@ -15,6 +15,15 @@
     opacity var(--ob-duration-base) var(--ob-ease-out),
     transform var(--ob-duration-base) var(--ob-ease-out);
 }
+/* Tall content scrolls inside the white panel; the title bar and footer stay put */
+.gm[open] {
+  display: flex;
+  flex-direction: column;
+}
+.gm__head,
+.gm__foot {
+  flex: none;
+}
 @starting-style {
   .gm[open] {
     opacity: 0;
@@ -102,6 +111,9 @@
   outline-offset: 1px;
 }
 .gm__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   max-width: 100%;
   padding: 12px;
   border-radius: var(--ob-radius-2xl);

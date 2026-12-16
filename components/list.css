@@ -132,3 +132,63 @@
     transition: none;
   }
 }
+
+/* ---------- Subtasks: a ListItem with ListItems inside ---------- */
+/* the fold arrow: 24 to the eye, 36 to a finger, on the title's first line */
+.ob-list-item__toggle,
+.ob-list-item__toggle-room {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--ob-space-6);
+  height: var(--ob-list-line);
+}
+.ob-list-item__toggle {
+  padding: 0;
+  border: 0;
+  border-radius: var(--ob-radius-sm);
+  background: transparent;
+  color: var(--ob-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-fast) ease,
+    color var(--ob-duration-fast) ease;
+}
+.ob-list-item__toggle::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ob-space-1-5) * -1);
+}
+.ob-list-item__toggle svg {
+  transition: transform var(--ob-duration-fast) var(--ob-ease-out);
+}
+.ob-list-item__toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-list-item__toggle:hover {
+    background: var(--ob-bg-muted-hover);
+    color: var(--ob-text);
+  }
+}
+.ob-list-item__toggle:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 1px;
+}
+/* subtasks start under the parent's title: arrow width + gap */
+.ob-list-group {
+  list-style: none;
+}
+.ob-list--nested {
+  padding-left: calc(var(--ob-space-6) + var(--ob-space-3));
+}
+.ob-list--divided .ob-list-group + .ob-list-item {
+  border-top: 1px solid var(--ob-border-subtle);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-list-item__toggle svg {
+    transition: none;
+  }
+}
