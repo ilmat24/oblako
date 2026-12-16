@@ -44,34 +44,49 @@ import { AppHeader, Brand, Button, Icon, Search } from "oblako";
 | `components/`           | Компоненты, у каждого `.tsx` + `.css`                                           |
 | `index.ts`              | Публичный API: импортировать только отсюда                                      |
 
-Компоненты: `AppHeader`, `Brand`, `Button` (+ `buttonClass` для ссылок), `IconButton`, `Field` / `Fields` / `FieldGroup`, `DateField`, `DateRange`, `Select`, `Textarea`, `Search`, `Checkbox`, `Segmented`, `Tabs`, `Badge` (+ статусы), `Card`, `EmptyState`, `Progress`, `Tooltip`, `ToastProvider` (+ `useToast`), `TimeField`, `GlassModal`, `Popover`, `Menu` (+ `MenuItem`, `MenuSeparator`, `MenuHeader`), `List` (+ `ListItem`), `Table` (+ `TableTitle`), `Avatar`, `ConfirmDialog` (+ `ConfirmDialogSubject`, `ConfirmDialogHint`).
+Компоненты: `AppHeader`, `Brand`, `Button` (+ `buttonClass` для ссылок), `IconButton`, `Field` / `Fields` / `FieldGroup`, `DateField`, `DateRange`, `Select`, `Textarea`, `Search`, `Checkbox`, `Segmented`, `Tabs`, `Badge` (+ статусы), `Card`, `EmptyState`, `Progress`, `Tooltip`, `ToastProvider` (+ `useToast`), `TimeField`, `GlassModal`, `Popover`, `Menu` (+ `MenuItem`, `MenuSeparator`, `MenuHeader`), `List` (+ `ListItem`), `Table` (+ `TableTitle`), `Toolbar`, `Avatar`, `ConfirmDialog` (+ `ConfirmDialogSubject`, `ConfirmDialogHint`).
 
-| Нужно                                   | Бери                                      |
-| --------------------------------------- | ----------------------------------------- |
-| перечень на странице: задачи, люди      | `List` + `ListItem`                       |
-| сравнить значения по столбцам           | `Table` (на телефоне — карточки)          |
-| список действий под кнопкой             | `Menu`                                    |
-| выбрать значение (статус, язык)         | `Select`, не `Menu`                       |
-| подменю на месте (язык в меню аккаунта) | `Menu` + `MenuItem keepOpen`              |
-| пункт-ссылка через роутер (next/link)   | `MenuItem href linkAs={Link}`             |
-| панель под кнопкой: фильтр, мини-форма  | `Popover`                                 |
-| дата: срок, дата выдачи                 | `DateField`                               |
-| период для фильтра или отчёта           | `DateRange` (+ готовые периоды)           |
-| большое окно с содержимым               | `GlassModal`                              |
-| «точно удалить?»                        | `ConfirmDialog` (фокус на «Отмена»)       |
-| человек: фото с подложкой               | `Avatar` (40 — шапка, 32 — списки)        |
-| выбор одного из 2–5 рядом               | `Segmented`                               |
-| выбор из списка (категория, состояние)  | `Select` (нативный)                       |
-| несколько строк текста                  | `Textarea` (с maxLength — счётчик)        |
-| галочка в строке без подписи            | `Checkbox` без `label` + `aria-label`     |
-| блок с заголовком: проект, сводка       | `Card` (кликабельная — `onClick`/`href`)  |
-| статус: готово, ждёт, просрочено        | `Badge status` — не свои цветные плашки   |
-| «здесь пока пусто»                      | `EmptyState` (+ действие)                 |
-| сколько сделано: 7 из 12                | `Progress`                                |
-| подпись к иконке-кнопке                 | `Tooltip` (только дублирует `aria-label`) |
-| «готово» / «удалено — отменить»         | `useToast`                                |
-| время: начало, напоминание              | `TimeField`                               |
-| иконка, единица, кнопка внутри поля     | `Field` + `start` / `end`                 |
+| Нужно                                     | Бери                                           |
+| ----------------------------------------- | ---------------------------------------------- |
+| шапка над списком: заголовок, фильтр, вид | `Toolbar` — сам ставит размер и вид всему ряду |
+| перечень на странице: задачи, люди        | `List` + `ListItem`                            |
+| сравнить значения по столбцам             | `Table` (на телефоне — карточки)               |
+| список действий под кнопкой               | `Menu`                                         |
+| выбрать значение (статус, язык)           | `Select`, не `Menu`                            |
+| фильтр над списком («Все статусы ▾»)      | `Select variant="inline"` (не поле формы)      |
+| подменю на месте (язык в меню аккаунта)   | `Menu` + `MenuItem keepOpen`                   |
+| пункт-ссылка через роутер (next/link)     | `MenuItem href linkAs={Link}`                  |
+| панель под кнопкой: фильтр, мини-форма    | `Popover`                                      |
+| дата: срок, дата выдачи                   | `DateField`                                    |
+| период для фильтра или отчёта             | `DateRange` (+ готовые периоды)                |
+| большое окно с содержимым                 | `GlassModal`                                   |
+| «точно удалить?»                          | `ConfirmDialog` (фокус на «Отмена»)            |
+| человек: фото с подложкой                 | `Avatar` (40 — шапка, 32 — списки)             |
+| выбор одного из 2–5 рядом                 | `Segmented` (на сером фоне — `floating`)       |
+| выбор из списка (категория, состояние)    | `Select` (нативный)                            |
+| несколько строк текста                    | `Textarea` (с maxLength — счётчик)             |
+| галочка в строке без подписи              | `Checkbox` без `label` + `aria-label`          |
+| блок с заголовком: проект, сводка         | `Card` (кликабельная — `onClick`/`href`)       |
+| статус: готово, ждёт, просрочено          | `Badge status` — не свои цветные плашки        |
+| «здесь пока пусто»                        | `EmptyState` (+ действие)                      |
+| сколько сделано: 7 из 12                  | `Progress`                                     |
+| подпись к иконке-кнопке                   | `Tooltip` (только дублирует `aria-label`)      |
+| «готово» / «удалено — отменить»           | `useToast`                                     |
+| время: начало, напоминание                | `TimeField`                                    |
+| иконка, единица, кнопка внутри поля       | `Field` + `start` / `end`                      |
+
+### Где лежит → что брать
+
+Вид компонента зависит от фона. Компонент свой фон не знает — выбирает тот, кто собирает страницу (или `Toolbar`, он делает это сам).
+
+| Компонент       | На сером фоне страницы            | В белом контейнере (панель, карточка, окно)          |
+| --------------- | --------------------------------- | ---------------------------------------------------- |
+| кнопка действия | `tertiary` (плоская белая)        | `primary` / `secondary` (объёмные), `tertiary` серая |
+| выбор из 2–5    | `Segmented variant="floating"`    | `Segmented` (серая дорожка)                          |
+| фильтр          | `Select variant="inline"`         | `Select variant="inline"` (серый) или поле           |
+| поле формы      | — (поля живут в белом контейнере) | `Field`, `Select`, `DateField`                       |
+
+**Один ряд — один размер.** Всё, что стоит в одной строке (кнопки, фильтры, переключатели), — одной высоты: S 32, M 40 или L 48. Разные высоты рядом — ошибка. В `Toolbar` это делается само.
 
 ### Как выбрать, если не очевидно
 

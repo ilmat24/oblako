@@ -1,4 +1,8 @@
+"use client";
+
 import type { ComponentPropsWithRef, ReactNode } from "react";
+
+import { kitWarn, useToolbar } from "./Toolbar";
 
 /**
  * oblako · Button. Size is a full preset from tokens (height, text, radius, padding): L 48 · M 40 · S 32.
@@ -31,7 +35,7 @@ export function buttonClass(
 
 export function Button({
   variant = "primary",
-  size = "l",
+  size: sizeProp,
   icon,
   children,
   className,
@@ -42,6 +46,13 @@ export function Button({
   icon?: ReactNode;
   children: ReactNode;
 } & ComponentPropsWithRef<"button">) {
+  const bar = useToolbar();
+  const size = sizeProp ?? bar?.size ?? "l";
+  if (bar?.surface === "page" && (variant === "primary" || variant === "secondary")) {
+    kitWarn(
+      `Button ${variant} on the grey page (Toolbar surface="page"): 3D buttons only inside a white container. Use variant="tertiary".`,
+    );
+  }
   const cls = `${buttonClass(variant, size)}${className ? ` ${className}` : ""}`;
   return (
     <button type="button" className={cls} {...rest}>

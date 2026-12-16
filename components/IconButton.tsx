@@ -1,4 +1,8 @@
+"use client";
+
 import type { ComponentPropsWithRef, ReactNode } from "react";
+
+import { useToolbar } from "./Toolbar";
 
 /**
  * oblako · IconButton — a button with only an icon. `label` is required (screen readers).
@@ -21,7 +25,7 @@ export const ICON_BUTTON_VARIANTS: IconButtonVariant[] = [
 export function IconButton({
   variant = "tile",
   shape = "square",
-  size,
+  size: sizeProp,
   label,
   dot,
   children,
@@ -36,6 +40,8 @@ export function IconButton({
   dot?: boolean;
   children: ReactNode;
 } & ComponentPropsWithRef<"button">) {
+  const bar = useToolbar();
+  const size = sizeProp ?? bar?.size;
   return (
     <button
       type="button"

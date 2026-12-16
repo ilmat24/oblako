@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import { Icon } from "../icons";
+import { useToolbar } from "./Toolbar";
 
 /**
  * oblako · Field — label, input, then a hint or an error.
@@ -152,12 +153,25 @@ export function Select<T extends string>({
   placeholder,
   className,
   id,
+  variant: variantProp,
+  size: sizeProp,
   ...select
 }: FieldFrame & {
   options: { value: T; label: string }[];
   /** Grey first line when nothing is chosen (value "") */
   placeholder?: string;
-} & SelectHTMLAttributes<HTMLSelectElement>) {
+  /**
+   * field  — a form field: label above, L 48 box with a border.
+   * inline — a filter in a bar above a list («Все статусы ▾»): looks like a tertiary button,
+   *          label is for screen readers only. Toolbar on the grey page picks it by itself.
+   */
+  variant?: "field" | "inline";
+  /** Height of the inline filter: S 32 · M 40 · L 48 (Toolbar sets it) */
+  size?: "s" | "m" | "l";
+} & Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">) {
+  const bar = useToolbar();
+  const variant = variantProp ?? (bar ? "inline" : "field");
+  const size = sizeProp ?? bar?.size ?? "m";
   const auto = useId();
   const selectId = id ?? auto;
   const noteId = `${selectId}-note`;
@@ -167,7 +181,11 @@ export function Select<T extends string>({
     <Frame
       frame={{ label, optional, hint, error, errorNote }}
       className={className}
-      extra="ob-field--select"
+      extra={
+        variant === "inline"
+          ? `ob-field--select ob-field--inline ob-field--inline-${size}`
+          : "ob-field--select"
+      }
       id={selectId}
       noteId={noteId}
     >

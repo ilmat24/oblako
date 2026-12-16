@@ -226,3 +226,76 @@
   background: var(--ob-bg-muted);
   font-size: var(--ob-size-m-font);
 }
+
+/* Select inline: a filter in a bar above a list. Looks like a tertiary button with a caret:
+   white tile on the grey page, grey tile on white; label for screen readers only. */
+.ob-field--inline {
+  --h: var(--ob-size-m);
+  --r: var(--ob-size-m-radius);
+  --px: var(--ob-size-m-px);
+  --fs: var(--ob-size-m-font);
+  gap: 0;
+}
+.ob-field--inline-s {
+  --h: var(--ob-size-s);
+  --r: var(--ob-size-s-radius);
+  --px: var(--ob-size-s-px);
+  --fs: var(--ob-size-s-font);
+}
+.ob-field--inline-l {
+  --h: var(--ob-size-l);
+  --r: var(--ob-size-l-radius);
+  --px: var(--ob-size-l-px);
+  --fs: var(--ob-size-l-font);
+}
+.ob-field--inline .ob-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ob-field.ob-field--inline select {
+  width: auto;
+  height: var(--h);
+  padding: 0 calc(var(--px) + 16px + var(--ob-space-1-5)) 0 var(--px);
+  border: 0;
+  border-radius: var(--r);
+  background: var(--ob-bg-surface);
+  color: var(--ob-text);
+  font-size: var(--fs);
+  font-weight: var(--ob-control-weight);
+  box-shadow: none;
+  transition:
+    box-shadow var(--ob-duration-fast) ease,
+    background-color var(--ob-duration-fast) ease;
+}
+.ob-field--inline .ob-field__caret {
+  right: var(--px);
+  color: var(--ob-text-secondary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-field.ob-field--inline select:hover:not(:disabled) {
+    border-color: transparent;
+    box-shadow: var(--ob-shadow-md);
+  }
+}
+.ob-field.ob-field--inline select:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 2px;
+}
+.ob-field.ob-field--inline select[data-pointer]:focus-visible {
+  outline: none;
+}
+.ob-on-white .ob-field.ob-field--inline select {
+  background: var(--ob-bg-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-on-white .ob-field.ob-field--inline select:hover:not(:disabled) {
+    background: var(--ob-bg-muted-hover);
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,46 @@
+/* oblako · Toolbar (components/Toolbar.tsx). Title row above a list: one size for the row. */
+.ob-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ob-space-3) var(--ob-space-4);
+}
+.ob-toolbar__start,
+.ob-toolbar__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ob-space-2);
+  min-width: 0;
+}
+.ob-toolbar__start {
+  gap: var(--ob-space-3);
+}
+.ob-toolbar__title {
+  margin: 0;
+  font-size: var(--ob-font-size-xl);
+  font-weight: var(--ob-font-weight-bold);
+  line-height: var(--ob-line-height-snug);
+  letter-spacing: var(--ob-letter-spacing-snug);
+}
+.ob-toolbar--l .ob-toolbar__title {
+  font-size: var(--ob-font-size-2xl);
+}
+.ob-toolbar__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 var(--ob-space-2);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bg-muted);
+  color: var(--ob-text-secondary);
+  font-size: var(--ob-font-size-sm);
+  font-weight: var(--ob-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+/* On the grey page the grey counter would vanish */
+.ob-toolbar:not(.ob-on-white) .ob-toolbar__count {
+  background: var(--ob-bg-surface);
+}

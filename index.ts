@@ -71,5 +71,6 @@ export {
   type TimeString,
 } from "./components/TimeField";
 export { type ToastOptions, ToastProvider, useToast } from "./components/Toast";
+export { Toolbar, type ToolbarSize, type ToolbarSurface } from "./components/Toolbar";
 export { Tooltip } from "./components/Tooltip";
 export { Icon, ICON_NAMES, type IconName } from "./icons";

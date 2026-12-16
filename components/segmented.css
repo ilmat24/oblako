@@ -108,6 +108,31 @@
   background: var(--ob-bg-muted);
   box-shadow: none;
 }
+/* Floating with an explicit size (Toolbar on the grey page): same height as the row */
+.ob-seg--floating.ob-seg--fit-m {
+  height: var(--ob-size-m);
+}
+.ob-seg--floating.ob-seg--fit-m button {
+  padding: 0 var(--ob-space-3);
+  font-size: var(--ob-size-m-font);
+}
+.ob-seg--floating.ob-seg--fit-s {
+  height: var(--ob-size-s);
+  gap: var(--ob-space-0-5);
+  padding: var(--ob-space-0-5);
+}
+.ob-seg--floating.ob-seg--fit-s button {
+  padding: 0 var(--ob-space-2-5);
+  font-size: var(--ob-size-s-font);
+}
+.ob-seg--floating.ob-seg--fit-s .ob-seg__pill {
+  top: var(--ob-space-0-5);
+  bottom: var(--ob-space-0-5);
+  border-radius: var(--ob-radius-sm);
+}
+.ob-seg--floating.ob-seg--fit-s button {
+  border-radius: var(--ob-radius-sm);
+}
 @media (prefers-reduced-motion: reduce) {
   .ob-seg__pill.is-ready {
     transition: none;

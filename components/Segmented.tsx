@@ -2,10 +2,14 @@
 
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 
+import { useToolbar } from "./Toolbar";
+
 /**
  * oblako · Segmented — pick one of 2–3 options. One pill slides under the selected option.
  *   default  — grey track, white pill (constructor: language, format)
- *   floating — white card, grey pill, can have icons (the mode switch in the top bar)
+ *   floating — white card, grey pill, can have icons (the mode switch in the top bar).
+ *              Use it on the grey page: the default grey track vanishes there.
+ *              Without `size` it is L 48 (top bar); with `size` it follows it (Toolbar sets both).
  */
 /** Click feedback for an option's icon: a quick squash-and-pop (transform only). */
 function popIcon(button: HTMLElement) {
@@ -32,8 +36,8 @@ export function Segmented<T extends string>({
   options,
   onChange,
   wide,
-  size = "m",
-  variant = "default",
+  size: sizeProp,
+  variant: variantProp,
   className,
 }: {
   label: string;
@@ -47,6 +51,10 @@ export function Segmented<T extends string>({
   variant?: "default" | "floating";
   className?: string;
 }) {
+  const bar = useToolbar();
+  const variant = variantProp ?? (bar?.surface === "page" ? "floating" : "default");
+  const sizeSet = sizeProp ?? bar?.size;
+  const size = sizeSet ?? "m";
   const rootRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
 
@@ -73,7 +81,7 @@ export function Segmented<T extends string>({
       ref={rootRef}
       role="radiogroup"
       aria-label={label}
-      className={`ob-seg ob-seg--${variant}${size !== "m" ? ` ob-seg--${size}` : ""}${wide ? " ob-seg--wide" : ""}${className ? ` ${className}` : ""}`}
+      className={`ob-seg ob-seg--${variant}${size !== "m" ? ` ob-seg--${size}` : ""}${variant === "floating" && sizeSet ? ` ob-seg--fit-${sizeSet}` : ""}${wide ? " ob-seg--wide" : ""}${className ? ` ${className}` : ""}`}
     >
       <span ref={pillRef} className="ob-seg__pill" aria-hidden="true" />
       {options.map((o) => (
