@@ -2,6 +2,11 @@
 
 Ставить по тегу: `npm install github:ilmat24/oblako#vX.Y.Z`. Те же версии — в Notion, «oblako» → «Версии кита».
 
+## v0.4.1 — 2026-12-16
+
+- Оригинал кита — этот репозиторий; команды scripts/release.sh и scripts/install.sh (копия в проект с защитой от ручных правок)
+- Ломает: ничего.
+
 ## v0.4.0 — 2026-12-16
 
 - `ListItem`: подзадачи. ListItem внутри ListItem — у строки стрелка «свернуть / развернуть» (`expanded`, `defaultExpanded`, `onExpandedChange`, `toggleLabel`). `List tree` выравнивает строки без подзадач.
