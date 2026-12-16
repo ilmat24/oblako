@@ -25,14 +25,18 @@ export const BADGE_STATUSES: BadgeStatus[] = [
 ];
 
 export function Badge({
-  variant = "accent",
+  variant: variantProp,
+  status,
   children,
   className,
 }: {
   variant?: BadgeVariant;
+  /** A status word on a soft plate: success · warning · danger · info · muted. Same as variant. */
+  status?: BadgeStatus;
   children: ReactNode;
   className?: string;
 }) {
+  const variant = status ?? variantProp ?? "accent";
   return (
     <span
       className={`ob-badge ob-badge--${variant}${className ? ` ${className}` : ""}`}

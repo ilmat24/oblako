@@ -154,3 +154,13 @@
 .ob-seg__icon {
   translate: 0 -1px;
 }
+
+/* iconOnly: the option's name stays for screen readers only */
+.ob-seg__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

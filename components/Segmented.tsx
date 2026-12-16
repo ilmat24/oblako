@@ -36,6 +36,7 @@ export function Segmented<T extends string>({
   options,
   onChange,
   wide,
+  iconOnly,
   size: sizeProp,
   variant: variantProp,
   className,
@@ -46,6 +47,8 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void;
   /** Stretch to the parent's width, options share it equally */
   wide?: boolean;
+  /** Show only icons; each option's `label` stays as its name for screen readers */
+  iconOnly?: boolean;
   /** Height preset of the track: M 40 (forms) or L 48 (next to fields and L buttons) */
   size?: "s" | "m" | "l";
   variant?: "default" | "floating";
@@ -101,7 +104,7 @@ export function Segmented<T extends string>({
               {o.icon}
             </span>
           )}
-          {o.label}
+          {iconOnly ? <span className="ob-seg__sr">{o.label}</span> : o.label}
         </button>
       ))}
     </div>

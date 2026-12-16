@@ -63,6 +63,7 @@ import { AppHeader, Brand, Button, Icon, Search } from "oblako";
 | «точно удалить?»                          | `ConfirmDialog` (фокус на «Отмена»)            |
 | человек: фото с подложкой                 | `Avatar` (40 — шапка, 32 — списки)             |
 | выбор одного из 2–5 рядом                 | `Segmented` (на сером фоне — `floating`)       |
+| переключатель вида одними иконками        | `Segmented iconOnly` (label — имя для диктора) |
 | выбор из списка (категория, состояние)    | `Select` (нативный)                            |
 | несколько строк текста                    | `Textarea` (с maxLength — счётчик)             |
 | галочка в строке без подписи              | `Checkbox` без `label` + `aria-label`          |
@@ -146,7 +147,7 @@ import { Icon } from "…/oblako";
 
 Так размер, толщина и цвет всегда правильные, а заменить рисунок можно одной строкой в `icons.tsx` — поменяется везде.
 
-Сейчас есть (`ICON_NAMES`): `help`, `stats`, `edit`, `filter`, `globe`, `check`, `chevronDown`, `chevronRight`, `chevronLeft`, `search`, `close`, `download`, `trash`, `logout`; для других продуктов — `menu`, `sidebar`, `add`, `addFolder`, `arrowLeft`, `arrowRight`, `settings`, `calendar`, `time`, `waiting`, `done`, `tasks`, `viewList`, `viewGrid`. **Только 20** (в 16 не проходят бюджет деталей): `addFolder`, `tasks`, `settings`, `viewGrid`. Как выглядят — страница «Иконки» на витрине.
+Сейчас есть (`ICON_NAMES`): `help`, `stats`, `edit`, `filter`, `globe`, `check`, `chevronDown`, `chevronRight`, `chevronLeft`, `search`, `close`, `download`, `trash`, `logout`; для других продуктов — `menu`, `sidebar`, `add`, `addFolder`, `arrowLeft`, `arrowRight`, `settings`, `calendar`, `time`, `waiting`, `done`, `tasks`, `viewList`, `viewGrid`, `attach`, `link`, `subtasks`, `expand`, `collapse`. **Только 20** (в 16 не проходят бюджет деталей): `addFolder`, `tasks`, `settings`, `viewGrid`. Как выглядят — страница «Иконки» на витрине.
 
 ### Правила
 

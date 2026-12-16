@@ -20,6 +20,8 @@
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
+  ArrowsInSimpleIcon,
+  ArrowsOutSimpleIcon,
   CalendarBlankIcon,
   CaretDownIcon,
   CaretLeftIcon,
@@ -34,10 +36,12 @@ import {
   GlobeIcon,
   HourglassIcon,
   type IconProps,
+  LinkSimpleIcon,
   ListBulletsIcon,
   ListChecksIcon,
   ListIcon,
   MagnifyingGlassIcon,
+  PaperclipIcon,
   PencilSimpleIcon,
   PlusIcon,
   QuestionIcon,
@@ -45,6 +49,7 @@ import {
   SignOutIcon,
   SlidersHorizontalIcon,
   SquaresFourIcon,
+  TreeStructureIcon,
   XIcon,
 } from "@phosphor-icons/react";
 import type { ComponentType, SVGProps } from "react";
@@ -98,6 +103,11 @@ const ICONS = {
   tasks: ListChecksIcon,
   viewList: ListBulletsIcon,
   viewGrid: SquaresFourIcon,
+  attach: PaperclipIcon,
+  link: LinkSimpleIcon,
+  subtasks: TreeStructureIcon,
+  expand: ArrowsOutSimpleIcon,
+  collapse: ArrowsInSimpleIcon,
 } satisfies Record<string, ComponentType<IconProps>>;
 
 export type IconName = keyof typeof ICONS;
