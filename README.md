@@ -6,7 +6,7 @@ UI-кит: токены (цвета, размеры, отступы), React-ко
 
 ## Подключение
 
-Кит лежит в приватном репозитории [ilmat24/oblako](https://github.com/ilmat24/oblako). Ставится по версии (тег); список версий — в `CHANGELOG.md`.
+Кит лежит в публичном репозитории [ilmat24/oblako](https://github.com/ilmat24/oblako). Ставится по версии (тег); список версий — в `CHANGELOG.md`.
 
 ```bash
 npm install github:ilmat24/oblako#v0.4.1 @fontsource/nunito-sans @phosphor-icons/react
