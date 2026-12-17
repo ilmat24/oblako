@@ -1,6 +1,6 @@
 # Версии oblako
 
-Ставить по тегу: `npm install github:ilmat24/oblako#vX.Y.Z`. Те же версии — в Notion, «oblako» → «Версии кита».
+Ставить по тегу: `npm install github:ilmat24/oblako#vX.Y.Z`.
 
 ## v0.4.1 — 2026-12-16
 

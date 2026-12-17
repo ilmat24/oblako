@@ -2,7 +2,7 @@
   "name": "oblako",
   "version": "0.4.1",
   "private": true,
-  "description": "UI-кит продуктов ITgenio: токены, компоненты, иконки",
+  "description": "UI-кит: токены, компоненты, иконки",
   "author": "Ilya Matusevich (https://github.com/ilmat24)",
   "license": "UNLICENSED",
   "type": "module",
