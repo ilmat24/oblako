@@ -241,7 +241,7 @@ import { Icon } from "…/oblako";
 
 ```tsx
 <AppHeader
-  brand={<Brand logo={<img src={logo} alt="" />} name="отпуска" />}
+  brand={<Brand logo={<img src={logo} alt="" />} name="заметки" />}
   center={/* необязательно: главный переключатель продукта */}
   nav={
     <Link className={buttonClass("tertiary", "l")} href="/calendar">
