@@ -5,11 +5,11 @@
 ## v0.6.0 — 2026-12-18
 
 - Status — слово про состояние, приоритет, «Новое» (tone: success, warning, danger, info, muted, accent), одна строка до 200 px
-Tag — к чему относится: проект, категория; статичный, ссылка или кнопка, убираемый (onRemove), swatch для цвета проекта
-Badge — теперь только счётчик; статусные виды, accent и tag работают, но устарели: используйте Status и Tag
-Segmented variant="tile": плоский переключатель рядом с Select и кнопками; floating остаётся островком шапки
-PageHeader, Tag: добавлен use client (обработчики нажатий)
-Витрина: разделы Status, Tag, BadgeGroup (эксперимент, не в API)
+- Tag — к чему относится: проект, категория; статичный, ссылка или кнопка, убираемый (onRemove), swatch для цвета проекта
+- Badge — теперь только счётчик; статусные виды, accent и tag работают, но устарели: используйте Status и Tag
+- Segmented variant="tile": плоский переключатель рядом с Select и кнопками; floating остаётся островком шапки
+- PageHeader, Tag: добавлен use client (обработчики нажатий)
+- Витрина: разделы Status, Tag, BadgeGroup (эксперимент, не в API)
 - Ломает: Toolbar на серой странице теперь выбирает Segmented tile вместо floating: переключатель в Toolbar стал плоским (в Планере — Projects.jsx). floating с размером вне Toolbar не изменился.
 
 ## v0.5.1 — 2026-12-18
