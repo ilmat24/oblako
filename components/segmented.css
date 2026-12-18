@@ -138,6 +138,41 @@
 .ob-seg--floating.ob-seg--fit-s button {
   border-radius: var(--ob-radius-sm);
 }
+/* Tile: a flat white tile on the grey page — same surface as Select inline and tertiary
+   Button. Size S · M · L comes from .ob-seg--s / --l; inner shapes are concentric with the
+   track (radius = outer − gap). */
+.ob-seg--tile {
+  --gap: var(--ob-space-1);
+  gap: var(--gap);
+  padding: var(--gap);
+  background: var(--ob-bg-surface);
+}
+.ob-seg--tile.ob-seg--s {
+  --gap: var(--ob-space-0-5);
+}
+.ob-seg--tile button {
+  padding: 0 var(--ob-space-3);
+  border-radius: calc(var(--r) - var(--gap));
+}
+.ob-seg--tile.ob-seg--s button {
+  padding: 0 var(--ob-size-s-px);
+}
+.ob-seg--tile.ob-seg--l button {
+  padding: 0 var(--ob-space-4);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-seg--tile button:hover:not(.is-active) {
+    background: transparent;
+    color: var(--ob-text);
+  }
+}
+.ob-seg--tile .ob-seg__pill {
+  top: var(--gap);
+  bottom: var(--gap);
+  border-radius: calc(var(--r) - var(--gap));
+  background: var(--ob-bg-muted);
+  box-shadow: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .ob-seg__pill.is-ready {
     transition: none;

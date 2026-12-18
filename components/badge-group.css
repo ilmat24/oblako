@@ -1,0 +1,139 @@
+/* oblako · BadgeGroup (components/BadgeGroup.tsx) — EXPERIMENT. A pill: [dot|icon] text [action|arrow].
+   M 40 (parts 32 inside a 4 gap), S 32 (parts 24 inside a 4 gap). Radius is the full pill. */
+.ob-bgroup {
+  --h: var(--ob-size-m);
+  --gap: var(--ob-space-1);
+  --part: calc(var(--h) - var(--gap) * 2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-2);
+  height: var(--h);
+  padding: var(--gap);
+  border: 0;
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bg-surface);
+  box-shadow:
+    0 0 0 1px var(--ob-border-subtle),
+    var(--ob-shadow-xs);
+  color: var(--ob-text);
+  font: inherit;
+  font-size: var(--ob-size-m-font);
+  font-weight: var(--ob-font-weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ob-bgroup--s {
+  --h: var(--ob-size-s);
+  font-size: var(--ob-size-s-font);
+}
+/* the text keeps room on a side that has no part of its own */
+.ob-bgroup__text {
+  padding: 0 var(--ob-space-2);
+}
+.ob-bgroup > .ob-bgroup__text:first-child {
+  padding-left: var(--ob-space-3);
+}
+.ob-bgroup > .ob-bgroup__text:last-child {
+  padding-right: var(--ob-space-3);
+}
+.ob-bgroup__dot {
+  flex: none;
+  width: var(--ob-space-2);
+  height: var(--ob-space-2);
+  margin-left: var(--ob-space-2);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bg-accent);
+}
+.ob-bgroup__dot + .ob-bgroup__text {
+  padding-left: 0;
+}
+.ob-bgroup__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: var(--ob-space-2);
+  color: var(--ob-text);
+}
+.ob-bgroup__icon--tile {
+  width: var(--part);
+  height: var(--part);
+  margin-left: 0;
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bg-muted);
+}
+.ob-bgroup__icon:not(.ob-bgroup__icon--tile) + .ob-bgroup__text {
+  padding-left: 0;
+}
+.ob-bgroup__action,
+.ob-bgroup__arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--part);
+  border-radius: var(--ob-radius-full);
+  background: var(--ob-bg-muted);
+  transition: background-color var(--ob-duration-fast) ease;
+}
+.ob-bgroup__action {
+  gap: var(--ob-space-1-5);
+  padding: 0 var(--ob-space-3);
+  font-weight: var(--ob-font-weight-semibold);
+}
+.ob-bgroup__arrow {
+  width: var(--part);
+}
+/* Split: two halves behind a divider, the second one grey text with an arrow */
+.ob-bgroup--split {
+  gap: 0;
+  padding: 0;
+}
+.ob-bgroup--split .ob-bgroup__text {
+  padding: 0 var(--ob-space-4);
+}
+.ob-bgroup--split .ob-bgroup__action {
+  height: 100%;
+  padding: 0 var(--ob-space-4) 0 var(--ob-space-4);
+  border-left: 1px solid var(--ob-border-subtle);
+  border-radius: 0 var(--ob-radius-full) var(--ob-radius-full) 0;
+  background: transparent;
+  color: var(--ob-text-muted);
+  font-weight: var(--ob-font-weight-medium);
+}
+
+/* Interactive: lifts like a tile, the action brightens, a press is felt */
+.ob-bgroup--action {
+  cursor: pointer;
+  transition:
+    box-shadow var(--ob-duration-fast) ease,
+    transform var(--ob-duration-fast) var(--ob-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-bgroup--action:hover {
+    box-shadow:
+      0 0 0 1px var(--ob-border-subtle),
+      var(--ob-shadow-md);
+  }
+  .ob-bgroup--action:hover .ob-bgroup__action,
+  .ob-bgroup--action:hover .ob-bgroup__arrow {
+    background: var(--ob-bg-muted-hover);
+  }
+  .ob-bgroup--split.ob-bgroup--action:hover .ob-bgroup__action {
+    background: transparent;
+    color: var(--ob-text);
+  }
+}
+.ob-bgroup--action:active {
+  transform: scale(0.98);
+}
+.ob-bgroup--action:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-bgroup--action {
+    transition: none;
+  }
+}

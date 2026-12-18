@@ -8,7 +8,7 @@ import { createContext, type ReactNode, useContext } from "react";
  *
  * It sets the look of what's inside so a page can't mix it up:
  *   - one size for the whole row (`size`, default M 40) for Button, IconButton, Select, Segmented;
- *   - on the grey page (`surface="page"`): Segmented → floating, Select → inline filter;
+ *   - on the grey page (`surface="page"`): Segmented → tile, Select → inline filter;
  *     3D buttons (primary / secondary) are not allowed here, use tertiary;
  *   - inside a white container (`surface="white"`): Segmented default, tertiary turns grey.
  */

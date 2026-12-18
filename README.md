@@ -64,7 +64,7 @@ cd demo && npm install && npm run dev   # http://localhost:5310
 | `components/`           | Компоненты, у каждого `.tsx` + `.css`                                           |
 | `index.ts`              | Публичный API: импортировать только отсюда                                      |
 
-Компоненты: `AppHeader`, `Brand`, `Button` (+ `buttonClass` для ссылок), `IconButton`, `Field` / `Fields` / `FieldGroup`, `DateField`, `DateRange`, `Select`, `Textarea`, `Search`, `Checkbox`, `Segmented`, `Tabs`, `Badge` (+ статусы), `Card`, `EmptyState`, `Progress`, `Tooltip`, `ToastProvider` (+ `useToast`), `TimeField`, `GlassModal`, `Popover`, `Menu` (+ `MenuItem`, `MenuSeparator`, `MenuHeader`), `List` (+ `ListItem`), `Table` (+ `TableTitle`), `Toolbar`, `Avatar` (+ `AvatarButton`), `PageHeader`, `ConfirmDialog` (+ `ConfirmDialogSubject`, `ConfirmDialogHint`).
+Компоненты: `AppHeader`, `Brand`, `Button` (+ `buttonClass` для ссылок), `IconButton`, `Field` / `Fields` / `FieldGroup`, `DateField`, `DateRange`, `Select`, `Textarea`, `Search`, `Checkbox`, `Segmented`, `Tabs`, `Badge` (счётчик), `Status`, `Tag`, `BadgeGroup` (тест), `Card`, `EmptyState`, `Progress`, `Tooltip`, `ToastProvider` (+ `useToast`), `TimeField`, `GlassModal`, `Popover`, `Menu` (+ `MenuItem`, `MenuSeparator`, `MenuHeader`), `List` (+ `ListItem`), `Table` (+ `TableTitle`), `Toolbar`, `Avatar` (+ `AvatarButton`), `PageHeader`, `ConfirmDialog` (+ `ConfirmDialogSubject`, `ConfirmDialogHint`).
 
 | Нужно                                     | Бери                                           |
 | ----------------------------------------- | ---------------------------------------------- |
@@ -85,11 +85,12 @@ cd demo && npm install && npm run dev   # http://localhost:5310
 | человек: фото с подложкой                 | `Avatar` (40 — шапка, 32 — списки)             |
 | аккаунт в шапке (открывает меню)          | `AvatarButton` — trigger у `Menu`              |
 | число у заголовка секции                  | `Badge variant="plain"`                        |
-| принадлежность: проект, категория         | `Badge variant="tag"` (не `status="muted"`)    |
+| состояние, приоритет, «Новое»             | `Status tone="…"`                              |
+| принадлежность: проект, категория         | `Tag` (не `Status tone="muted"`)               |
 | верх страницы: путь, заголовок, действия    | `PageHeader` (`breadcrumbs`; `size="large"` — 48) |
 | крупная дата / акцент экрана (один)       | `.ob-text-display` (32)                        |
 | тихое поле «+ Добавить» над списком       | `Field variant="subtle"`                       |
-| выбор одного из 2–5 рядом                 | `Segmented` (на сером фоне — `floating`)       |
+| выбор одного из 2–5 рядом                 | `Segmented` (в `Toolbar` на сером — `tile`)    |
 | переключатель вида одними иконками        | `Segmented iconOnly` (label — имя для диктора) |
 | выбор из списка (категория, состояние)    | `Select` (нативный)                            |
 | несколько строк текста                    | `Textarea` (с maxLength — счётчик)             |
@@ -111,7 +112,7 @@ cd demo && npm install && npm run dev   # http://localhost:5310
 | Компонент       | На сером фоне страницы                                                                            | В белом контейнере (панель, карточка, окно)          |
 | --------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | кнопка действия | `tertiary` (плоская белая); `primary` — только одно главное действие области (см. «Кнопки», п. 3) | `primary` / `secondary` (объёмные), `tertiary` серая |
-| выбор из 2–5    | `Segmented variant="floating"`                                                                    | `Segmented` (серая дорожка)                          |
+| выбор из 2–5    | `Segmented variant="tile"`                                                                        | `Segmented` (серая дорожка)                          |
 | фильтр          | `Select variant="inline"`                                                                         | `Select variant="inline"` (серый) или поле           |
 | поле формы      | — (поля живут в белом контейнере)                                                                 | `Field`, `Select`, `DateField`                       |
 

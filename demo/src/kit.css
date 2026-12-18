@@ -204,6 +204,32 @@
 .kit code {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
 }
+.kit__chipset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+.kit__chipset button {
+  height: var(--ob-size-s);
+  padding: 0 var(--ob-space-3);
+  border: 0;
+  border-radius: var(--ob-radius-md);
+  background: var(--ob-bg-surface);
+  color: var(--ob-text-secondary);
+  font: inherit;
+  font-size: var(--ob-size-s-font);
+  font-weight: var(--ob-font-weight-semibold);
+  cursor: pointer;
+}
+.kit__chipset button[aria-checked="true"] {
+  background: var(--ob-bg-selected);
+  color: var(--ob-text-on-accent);
+}
+.kit__chipset button:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 1px;
+}
 .kit__choice .segmented {
   flex-wrap: wrap;
   max-width: 100%;

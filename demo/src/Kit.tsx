@@ -3,6 +3,9 @@ import {
   Avatar,
   AvatarButton,
   PageHeader,
+  Status,
+  STATUS_TONES,
+  Tag,
   Badge,
   BADGE_STATUSES,
   BADGE_VARIANTS,
@@ -53,6 +56,9 @@ import {
   useState,
 } from "react";
 
+// experiment, not in the kit's public API yet
+import { BadgeGroup } from "../../components/BadgeGroup";
+import "../../components/badge-group.css";
 import { Chips, KindIcon, TrashIcon } from "./site";
 import { ChevronIcon, GlobeIcon, Segmented } from "./site";
 import { logoImg } from "./site";
@@ -86,6 +92,8 @@ type Story =
   | "segmented"
   | "tabs"
   | "badge"
+  | "status"
+  | "tag"
   | "list"
   | "table"
   | "card"
@@ -119,7 +127,9 @@ const STORIES: { group: string; items: { id: Story; name: string }[] }[] = [
       { id: "segmented", name: "Segmented" },
       { id: "tabs", name: "Tabs" },
       { id: "pageheader", name: "PageHeader" },
-      { id: "badge", name: "Badge" },
+      { id: "badge", name: "Badge (счётчик)" },
+      { id: "status", name: "Status" },
+      { id: "tag", name: "Tag" },
       { id: "list", name: "List · ListItem" },
       { id: "table", name: "Table" },
       { id: "card", name: "Card · EmptyState · Progress" },
@@ -232,6 +242,8 @@ export default function Kit() {
         {story === "tabs" && <TabsStory />}
         {story === "pageheader" && <PageHeaderStory />}
         {story === "badge" && <BadgeStory />}
+        {story === "status" && <StatusStory />}
+        {story === "tag" && <TagStory />}
         {story === "list" && <ListStory />}
         {story === "table" && <TableStory />}
         {story === "card" && <CardStory />}
@@ -4570,6 +4582,215 @@ function PageHeaderStory() {
   );
 }
 
+function StatusStory() {
+  const words: Record<string, string> = {
+    success: "Опубликован",
+    warning: "Ждёт ответа",
+    danger: "Просрочен",
+    info: "Запланирован",
+    muted: "В архиве",
+    accent: "Новое",
+  };
+  return (
+    <DocPage
+      name="Status"
+      status="v0.6 · черновик"
+      lead={
+        <>
+          Слово про важное: состояние, шаг, приоритет, права, «Новое». Цвет помогает, смысл
+          несёт слово. Заметнее Tag. Не кликается.
+        </>
+      }
+      examplesToc={[
+        ["tones", "Цвета"],
+        ["icon", "С иконкой"],
+        ["cut", "Длинный текст"],
+      ]}
+      apiToc={[["props", "Свойства"]]}
+      also={[["tag", "Tag"], ["badge", "Badge"]]}
+      examples={
+        <>
+          <DocSection
+            id="tones"
+            title="Цвета"
+            about="success — готово, активно · warning — ждёт, риск · danger — сбой, просрочено · info — запланировано · muted — пауза, архив, черновик · accent — «Новое»."
+          >
+            <Demo code={STATUS_TONES.map((t) => `<Status tone="${t}">${words[t]}</Status>`).join("\n")}>
+              {STATUS_TONES.map((t) => (
+                <Status key={t} tone={t}>
+                  {words[t]}
+                </Status>
+              ))}
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="icon"
+            title="С иконкой"
+            about="Иконка 16 только там, где у неё общеизвестный смысл. Одного цвета мало: рядом всегда слово."
+          >
+            <Demo code={`<Status tone="success" icon={<Icon name="done" />}>Готово</Status>`}>
+              <Status tone="success" icon={<Icon name="done" />}>
+                Готово
+              </Status>
+              <Status tone="warning" icon={<Icon name="waiting" />}>
+                Ждёт ответа
+              </Status>
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="cut"
+            title="Длинный текст"
+            about="Одна строка, до 200 px. Дальше текст обрезается с «…», полный остаётся в подсказке (title). Пиши коротко, с заглавной буквы только первое слово."
+          >
+            <Demo code={`<Status tone="info">Запланирован на следующий квартал после согласования</Status>`}>
+              <Status tone="info">Запланирован на следующий квартал после согласования</Status>
+            </Demo>
+          </DocSection>
+        </>
+      }
+      api={
+        <DocSection id="props" title="Свойства">
+          <table className="doc-table">
+            <thead>
+              <tr>
+                <th>Проп</th>
+                <th>Что делает</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["tone", "success · warning · danger · info · muted (по умолчанию) · accent"],
+                ["icon", "Иконка 16 перед текстом"],
+                ["children", "Короткий текст, одна строка"],
+              ].map(([k, v]) => (
+                <tr key={k}>
+                  <td>
+                    <code>{k}</code>
+                  </td>
+                  <td>{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </DocSection>
+      }
+    />
+  );
+}
+
+function TagStory() {
+  const [list, setList] = useState(["Школа", "Ремонт", "Отпуск"]);
+  return (
+    <DocPage
+      name="Tag"
+      status="v0.6 · черновик"
+      lead={
+        <>
+          К чему относится вещь или по чему её сортируют: проект, категория, метка. Тихий:
+          серый, маленький, прямоугольник, а не таблетка. Для состояния — Status, для числа —
+          Badge.
+        </>
+      }
+      examplesToc={[
+        ["static", "Просто метка"],
+        ["swatch", "С цветом проекта"],
+        ["action", "Ссылка и кнопка"],
+        ["remove", "Убираемый"],
+        ["cut", "Длинный текст"],
+      ]}
+      apiToc={[["props", "Свойства"]]}
+      also={[["status", "Status"], ["badge", "Badge"]]}
+      examples={
+        <>
+          <DocSection id="static" title="Просто метка" about="По умолчанию не кликается.">
+            <Demo code={`<Tag>Школа</Tag>`}>
+              <Tag>Школа</Tag>
+              <Tag icon={<Icon name="calendar" />}>Февраль</Tag>
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="swatch"
+            title="С цветом проекта"
+            about="Точка перед текстом, только если цвет что-то значит (цвет проекта). Для красоты не нужна."
+          >
+            <Demo code={`<Tag swatch="#10b981">Ремонт</Tag>`}>
+              <Tag swatch="#10b981">Ремонт</Tag>
+              <Tag swatch="#3b82f6">Школа</Tag>
+              <Tag swatch="#f97316">Отпуск</Tag>
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="action"
+            title="Ссылка и кнопка"
+            about="С href или onClick вся метка кликается: например, показать всё с этой меткой."
+          >
+            <Demo code={`<Tag href="/tag/school">Школа</Tag>\n<Tag onClick={filter}>Ремонт</Tag>`}>
+              <Tag href="#">Школа</Tag>
+              <Tag onClick={() => {}}>Ремонт</Tag>
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="remove"
+            title="Убираемый"
+            about="onRemove добавляет отдельную кнопку «закрыть». Для меток, которые человек добавил сам. Своё название кнопке даёт removeLabel."
+          >
+            <Demo code={`<Tag onRemove={drop}>Школа</Tag>`}>
+              {list.map((t) => (
+                <Tag key={t} onRemove={() => setList(list.filter((x) => x !== t))}>
+                  {t}
+                </Tag>
+              ))}
+              {list.length === 0 && (
+                <Button variant="tertiary" size="s" onClick={() => setList(["Школа", "Ремонт", "Отпуск"])}>
+                  Вернуть
+                </Button>
+              )}
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="cut"
+            title="Длинный текст"
+            about="Одна строка, до 200 px, дальше «…», полный текст в подсказке."
+          >
+            <Demo code={`<Tag>Очень длинное название проекта для проверки обрезки</Tag>`}>
+              <Tag>Очень длинное название проекта для проверки обрезки</Tag>
+            </Demo>
+          </DocSection>
+        </>
+      }
+      api={
+        <DocSection id="props" title="Свойства">
+          <table className="doc-table">
+            <thead>
+              <tr>
+                <th>Проп</th>
+                <th>Что делает</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["children", "Короткий текст, одна строка"],
+                ["swatch", "Цвет проекта: точка перед текстом"],
+                ["icon", "Иконка 16 перед текстом"],
+                ["href / onClick", "Вся метка — ссылка или кнопка"],
+                ["onRemove", "Кнопка «закрыть»; removeLabel — её название"],
+                ["linkAs", "Компонент ссылки (next/link)"],
+              ].map(([k, v]) => (
+                <tr key={k}>
+                  <td>
+                    <code>{k}</code>
+                  </td>
+                  <td>{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </DocSection>
+      }
+    />
+  );
+}
+
 function BadgeStory() {
   return (
     <DocPage
@@ -4577,14 +4798,16 @@ function BadgeStory() {
       status="v0.1 · черновик"
       lead={
         <>
-          Маленькая метка или счётчик в форме таблетки. Один компонент вместо трёх
-          разных классов.
+          Число: сколько чего. Только счётчики (count, neutral, dark, plain). Слово про
+          состояние или «Новое» — это Status, к чему относится — Tag. Статусные виды,
+          accent и tag у Badge ещё работают, но устарели.
         </>
       }
       examplesToc={[
         ["play", "Песочница"],
         ["variants", "Вид"],
         ["status", "Статусы"],
+        ["group", "BadgeGroup (тест)"],
         ["inside", "Внутри других элементов"],
       ]}
       apiToc={[["props", "Свойства"]]}
@@ -4729,6 +4952,20 @@ function BadgeStory() {
                 ))}
               </tbody>
             </table>
+          </DocSection>
+          <DocSection
+            id="group"
+            title="BadgeGroup — тест"
+            about="Эксперимент: плашка-объявление. Одна новость и, если нужно, куда по ней перейти. Не статус и не счётчик, для них Badge. Без href / onClick статична, с ними вся плашка — ссылка или кнопка."
+          >
+            <div style={{ display: "grid", gap: 16, justifyItems: "start" }}>
+              <BadgeGroup icon={<Icon name="tasks" />} iconTile>39 обновлений</BadgeGroup>
+              <BadgeGroup icon={<Icon name="tasks" />} arrow href="#">39 обновлений</BadgeGroup>
+              <BadgeGroup split action="Узнать больше" href="#">Автоматизация</BadgeGroup>
+              <BadgeGroup dot action="Посмотреть" onClick={() => {}}>100+ разделов добавлено</BadgeGroup>
+              <BadgeGroup size="s" dot>Новое</BadgeGroup>
+              <BadgeGroup size="s" icon={<Icon name="time" />} arrow href="#">Обновлено сегодня</BadgeGroup>
+            </div>
           </DocSection>
           <DocSection
             id="inside"
@@ -6776,12 +7013,29 @@ function Choice<T extends string>({
   return (
     <div className="kit__choice">
       <span className="kit__choice-label">{label}</span>
-      <Chips
-        label={label}
-        value={value}
-        options={options.map((o) => [o, o])}
-        onChange={onChange}
-      />
+      {options.length > 4 ? (
+        // too many for one row of a Segmented in a 300px column: wrapping buttons
+        <div role="radiogroup" aria-label={label} className="kit__chipset">
+          {options.map((o) => (
+            <button
+              key={o}
+              type="button"
+              role="radio"
+              aria-checked={o === value}
+              onClick={() => onChange(o)}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <Chips
+          label={label}
+          value={value}
+          options={options.map((o) => [o, o])}
+          onChange={onChange}
+        />
+      )}
     </div>
   );
 }

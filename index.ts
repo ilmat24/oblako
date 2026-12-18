@@ -4,6 +4,8 @@ export { AppHeader, Brand } from "./components/AppHeader";
 export { Avatar } from "./components/Avatar";
 export { AvatarButton } from "./components/AvatarButton";
 export { PageHeader, type PageHeaderStep } from "./components/PageHeader";
+export { Status, STATUS_TONES, type StatusTone } from "./components/Status";
+export { Tag } from "./components/Tag";
 export {
   Badge,
   BADGE_STATUSES,

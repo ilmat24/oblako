@@ -12,6 +12,8 @@
 @import "./components/segmented.css";
 @import "./components/tabs.css";
 @import "./components/badge.css";
+@import "./components/status.css";
+@import "./components/tag.css";
 @import "./components/glass-modal.css";
 @import "./components/app-header.css";
 @import "./components/popover.css";

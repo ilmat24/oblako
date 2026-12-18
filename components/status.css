@@ -1,0 +1,22 @@
+/* oblako · Status (components/Status.tsx) — Badge's status look, one line, cut at 200px */
+.ob-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-1);
+  max-width: 200px;
+  min-width: 0;
+}
+.ob-status__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ob-status__icon {
+  display: inline-flex;
+  flex: none;
+}
+/* muted is grey on grey: a hairline keeps it visible on the grey page too */
+.ob-status.ob-badge--muted {
+  box-shadow: inset 0 0 0 1px var(--ob-border);
+}

@@ -1,0 +1,89 @@
+/* oblako · Tag (components/Tag.tsx) — quiet grey rounded rectangle, 24 high, one line */
+.ob-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 200px;
+  height: var(--ob-space-6);
+  border-radius: var(--ob-radius-sm);
+  background: var(--ob-bg-muted);
+  /* a hairline keeps the grey plate visible on the grey page too */
+  box-shadow: inset 0 0 0 1px var(--ob-border);
+  color: var(--ob-text-secondary);
+  font-size: var(--ob-font-size-sm);
+  font-weight: var(--ob-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+.ob-tag__main {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ob-space-1-5);
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--ob-space-2);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.ob-tag--removable .ob-tag__main {
+  padding-right: var(--ob-space-1);
+}
+.ob-tag__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ob-tag__swatch {
+  flex: none;
+  width: var(--ob-space-2);
+  height: var(--ob-space-2);
+  border-radius: var(--ob-radius-full);
+}
+.ob-tag__icon {
+  display: inline-flex;
+  flex: none;
+}
+.ob-tag--action .ob-tag__main {
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-fast) ease,
+    color var(--ob-duration-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-tag--action .ob-tag__main:hover {
+    background: var(--ob-bg-muted-hover);
+    color: var(--ob-text);
+  }
+}
+.ob-tag__main:focus-visible,
+.ob-tag__remove:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 1px;
+}
+.ob-tag__remove {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--ob-space-5);
+  height: var(--ob-space-5);
+  margin-right: var(--ob-space-0-5);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ob-radius-sm);
+  background: none;
+  color: var(--ob-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-fast) ease,
+    color var(--ob-duration-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-tag__remove:hover {
+    background: var(--ob-bg-muted-hover);
+    color: var(--ob-text);
+  }
+}

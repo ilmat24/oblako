@@ -7,9 +7,12 @@ import { useToolbar } from "./Toolbar";
 /**
  * oblako · Segmented — pick one of 2–3 options. One pill slides under the selected option.
  *   default  — grey track, white pill (constructor: language, format)
- *   floating — white card, grey pill, can have icons (the mode switch in the top bar).
- *              Use it on the grey page: the default grey track vanishes there.
- *              Without `size` it is L 48 (top bar); with `size` it follows it (Toolbar sets both).
+ *   floating — the «island» of the top bar: white card with a ring and a soft shadow, grey
+ *              pill, can have icons. For the mode switch in the header. Always this look,
+ *              with or without `size`.
+ *   tile     — flat white tile with a grey pill, the radius of its size: the same surface as
+ *              Select inline and tertiary Button. For a row of filters on the grey page next
+ *              to them (Toolbar on the grey page picks it by itself). Follows `size` S · M · L.
  * A value that matches no option (a page outside the sections) — nothing is picked, no pill.
  */
 /** Click feedback for an option's icon: a quick squash-and-pop (transform only). */
@@ -52,11 +55,11 @@ export function Segmented<T extends string>({
   iconOnly?: boolean;
   /** Height preset of the track: M 40 (forms) or L 48 (next to fields and L buttons) */
   size?: "s" | "m" | "l";
-  variant?: "default" | "floating";
+  variant?: "default" | "floating" | "tile";
   className?: string;
 }) {
   const bar = useToolbar();
-  const variant = variantProp ?? (bar?.surface === "page" ? "floating" : "default");
+  const variant = variantProp ?? (bar?.surface === "page" ? "tile" : "default");
   const sizeSet = sizeProp ?? bar?.size;
   const size = sizeSet ?? "m";
   const rootRef = useRef<HTMLDivElement>(null);

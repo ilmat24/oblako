@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 
 /**
- * oblako · Badge — small pill label or counter.
+ * oblako · Badge — a number: how many (count, neutral, dark, plain). Use Badge for counters only.
+ * A word about a state or a promo («Новое») is a Status; what something belongs to is a Tag.
+ * The status variants, `accent` and `tag` below still work but are deprecated: use
+ * <Status> / <Tag> in new code.
+ *
+ * Small pill label or counter.
  *   accent  — green, «Новое» (help news)
  *   count   — small green counter inside a button (column filter)
  *   neutral — grey counter (stats kind, at rest)
@@ -46,17 +51,20 @@ export function Badge({
   status,
   children,
   className,
+  title,
 }: {
   variant?: BadgeVariant;
   /** A status word on a soft plate: success · warning · danger · info · muted. Same as variant. */
   status?: BadgeStatus;
   children: ReactNode;
   className?: string;
+  title?: string;
 }) {
   const variant = status ?? variantProp ?? "accent";
   return (
     <span
       className={`ob-badge ob-badge--${variant}${className ? ` ${className}` : ""}`}
+      title={title}
     >
       {children}
     </span>
