@@ -2,7 +2,7 @@
 
 Ставить по тегу: `npm install github:ilmat24/oblako#vX.Y.Z`.
 
-## v0.7.0 — 2026-12-18
+## v0.7.0 — 2026-12-19
 
 - Menu: подсказки клавиш (MenuItem shortcut)
 - Menu: блок с заголовком MenuSection
