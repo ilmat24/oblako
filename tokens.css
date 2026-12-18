@@ -158,6 +158,7 @@
   --ob-font-size-xl: 18px; /* section titles */
   --ob-font-size-title: 20px; /* dialog titles */
   --ob-font-size-2xl: 24px; /* page titles */
+  --ob-font-size-display: 32px; /* one big accent per screen: the chosen date */
   --ob-font-weight-regular: 400;
   --ob-font-weight-medium: 500;
   --ob-font-weight-semibold: 600;
@@ -168,6 +169,7 @@
   --ob-line-height-snug: 1.4; /* UI text, menus */
   --ob-line-height-normal: 1.5; /* paragraphs */
   --ob-letter-spacing-tight: -0.011em; /* titles 18+ */
+  --ob-letter-spacing-display: -0.02em; /* display 32 */
   --ob-letter-spacing-snug: -0.006em; /* body 14–16 */
   --ob-letter-spacing-wide: 0.02em; /* tiny caps, counters */
   --ob-letter-spacing-brand: -0.05em; /* product name next to the logo */

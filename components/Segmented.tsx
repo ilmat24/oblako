@@ -10,6 +10,7 @@ import { useToolbar } from "./Toolbar";
  *   floating — white card, grey pill, can have icons (the mode switch in the top bar).
  *              Use it on the grey page: the default grey track vanishes there.
  *              Without `size` it is L 48 (top bar); with `size` it follows it (Toolbar sets both).
+ * A value that matches no option (a page outside the sections) — nothing is picked, no pill.
  */
 /** Click feedback for an option's icon: a quick squash-and-pop (transform only). */
 function popIcon(button: HTMLElement) {
@@ -68,6 +69,8 @@ export function Segmented<T extends string>({
     if (!root || !pill) return;
     const place = () => {
       const active = root.querySelector<HTMLElement>('[aria-checked="true"]');
+      // no option matches the value (a page outside the sections): no pill
+      pill.classList.toggle("is-empty", !active);
       if (!active) return;
       pill.style.width = `${active.offsetWidth}px`;
       pill.style.transform = `translateX(${active.offsetLeft}px)`;

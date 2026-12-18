@@ -23,6 +23,7 @@ import {
   ArrowUpRightIcon,
   ArrowsInSimpleIcon,
   ArrowsOutSimpleIcon,
+  BriefcaseIcon,
   CalendarBlankIcon,
   CaretDownIcon,
   CaretLeftIcon,
@@ -30,6 +31,7 @@ import {
   ChartBarIcon,
   CheckCircleIcon,
   CheckIcon,
+  CheckSquareIcon,
   ClockIcon,
   DownloadSimpleIcon,
   FolderPlusIcon,
@@ -41,14 +43,17 @@ import {
   ListChecksIcon,
   ListIcon,
   MagnifyingGlassIcon,
+  MoonIcon,
   PaperclipIcon,
   PencilSimpleIcon,
+  PersonSimpleWalkIcon,
   PlusIcon,
   QuestionIcon,
   SidebarSimpleIcon,
   SignOutIcon,
   SlidersHorizontalIcon,
   SquaresFourIcon,
+  SunIcon,
   TreeStructureIcon,
   UserIcon,
   XIcon,
@@ -112,6 +117,13 @@ const ICONS = {
   subtasks: TreeStructureIcon,
   expand: ArrowsOutSimpleIcon,
   collapse: ArrowsInSimpleIcon,
+  /** Subtasks done, «☑ 1/3» */
+  checklist: CheckSquareIcon,
+  // Anchors of the day (planner): wake up, work, a walk, bedtime
+  wake: SunIcon,
+  work: BriefcaseIcon,
+  walk: PersonSimpleWalkIcon,
+  sleep: MoonIcon,
 } satisfies Record<string, ComponentType<IconProps>>;
 
 export type IconName = keyof typeof ICONS;

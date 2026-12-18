@@ -145,6 +145,18 @@
   width: var(--ob-space-6);
   height: var(--ob-list-line);
 }
+/* Room for the arrow: only in a tree — a list where some row has subtasks, a nested list,
+   or <List tree>. A flat list stays flush left. */
+.ob-list-item__toggle-room {
+  display: none;
+}
+.ob-list--tree > .ob-list-item > .ob-list-item__toggle-room,
+.ob-list--nested > .ob-list-item > .ob-list-item__toggle-room,
+.ob-list:has(> .ob-list-item > .ob-list-item__toggle)
+  > .ob-list-item
+  > .ob-list-item__toggle-room {
+  display: grid;
+}
 .ob-list-item__toggle {
   padding: 0;
   border: 0;

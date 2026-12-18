@@ -27,9 +27,16 @@ export function Field({
   end,
   className,
   id,
+  variant = "field",
   ...input
 }: {
   label: ReactNode;
+  /**
+   * field  — white box with a border, label above (forms).
+   * subtle — grey filled box, no border, label for screen readers only: a quiet «+ Добавить
+   *          задачу» over a list. On focus it turns into the usual field (white, green border).
+   */
+  variant?: "field" | "subtle";
   /** Shown on the right of the label, e.g. «необязательно» */
   optional?: ReactNode;
   hint?: ReactNode;
@@ -47,7 +54,7 @@ export function Field({
   const noteId = `${inputId}-note`;
   return (
     <div
-      className={`ob-field${error ? " ob-field--invalid" : ""}${className ? ` ${className}` : ""}`}
+      className={`ob-field${variant === "subtle" ? " ob-field--subtle" : ""}${error ? " ob-field--invalid" : ""}${className ? ` ${className}` : ""}`}
     >
       <label className="ob-field__label" htmlFor={inputId}>
         {label}

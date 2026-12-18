@@ -49,7 +49,8 @@
 .ob-badge--warning,
 .ob-badge--danger,
 .ob-badge--info,
-.ob-badge--muted {
+.ob-badge--muted,
+.ob-badge--tag {
   display: inline-flex;
   align-items: center;
   gap: var(--ob-space-1);
@@ -74,7 +75,13 @@
   background: var(--ob-bg-info-soft);
   color: var(--ob-text-info);
 }
-.ob-badge--muted {
+.ob-badge--muted,
+.ob-badge--tag {
   background: var(--ob-bg-muted);
   color: var(--ob-text-secondary);
+}
+/* Plain: a light number next to a title — the title's size, regular weight, grey */
+.ob-badge--plain {
+  color: var(--ob-text-muted);
+  font-weight: var(--ob-font-weight-regular);
 }

@@ -1,19 +1,8 @@
 "use client";
 
-import {
-  createContext,
-  type ElementType,
-  type HTMLAttributes,
-  type ReactNode,
-  useContext,
-  useId,
-  useState,
-} from "react";
+import { type ElementType, type HTMLAttributes, type ReactNode, useId, useState } from "react";
 
 import { Icon } from "../icons";
-
-/** Inside <List tree>: every row keeps room for the fold arrow, so titles line up */
-const TreeContext = createContext(false);
 
 /**
  * oblako · List + ListItem — rows of a list: something on the left (checkbox, avatar, icon),
@@ -37,8 +26,9 @@ const TreeContext = createContext(false);
  *     />
  *   </List>
  *
- * Subtasks: put ListItems inside a ListItem. The row gets an arrow that folds them;
- * use <List tree> so rows without subtasks line up with the ones that have them.
+ * Subtasks: put ListItems inside a ListItem. The row gets an arrow that folds them.
+ * Rows without subtasks keep the arrow's room only when a row next to them has one,
+ * so a flat list stays flush left and a tree lines up — no prop needed (`tree` forces it).
  *
  *   <List tree label="Задачи">
  *     <ListItem title="Ремонт" meta="1 из 2">
@@ -58,20 +48,18 @@ export function List({
   label?: string;
   /** Thin lines between rows instead of gaps */
   divided?: boolean;
-  /** Rows have subtasks: rows without them keep the arrow's room, titles line up */
+  /** Always keep the arrow's room. Not needed: the list does it by itself once a row has subtasks */
   tree?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <TreeContext.Provider value={!!tree}>
-      <ul
-        className={`ob-list${divided ? " ob-list--divided" : ""}${tree ? " ob-list--tree" : ""}${className ? ` ${className}` : ""}`}
-        aria-label={label}
-      >
-        {children}
-      </ul>
-    </TreeContext.Provider>
+    <ul
+      className={`ob-list${divided ? " ob-list--divided" : ""}${tree ? " ob-list--tree" : ""}${className ? ` ${className}` : ""}`}
+      aria-label={label}
+    >
+      {children}
+    </ul>
   );
 }
 
@@ -129,7 +117,6 @@ export function ListItem({
   /** Accessible name of the arrow; its state is read out by aria-expanded */
   toggleLabel?: string;
 } & Omit<HTMLAttributes<HTMLElement>, "title" | "onClick" | "className" | "children">) {
-  const tree = useContext(TreeContext);
   const groupId = useId();
   const [expandedOwn, setExpandedOwn] = useState(defaultExpanded);
   const hasKids = children != null && children !== false;
@@ -167,9 +154,8 @@ export function ListItem({
             <Icon name="chevronRight" size={16} />
           </button>
         ) : (
-          (tree || hasKids) && (
-            <span className="ob-list-item__toggle-room" aria-hidden="true" />
-          )
+          // shown by CSS only when a row in the same list has subtasks
+          <span className="ob-list-item__toggle-room" aria-hidden="true" />
         )}
         {start != null && (
           <span
@@ -199,11 +185,9 @@ export function ListItem({
       </li>
       {hasKids && (
         <li className="ob-list-group" hidden={!expanded}>
-          <TreeContext.Provider value>
-            <ul id={groupId} className="ob-list ob-list--nested">
-              {children}
-            </ul>
-          </TreeContext.Provider>
+          <ul id={groupId} className="ob-list ob-list--nested">
+            {children}
+          </ul>
         </li>
       )}
     </>

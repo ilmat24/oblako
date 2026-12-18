@@ -3,6 +3,13 @@
  * Colour isn't part of a style: add it separately (--ob-text, --ob-text-muted…).
  * The certificates site has its own text rules and doesn't use these yet.
  */
+/* One big accent per screen (the chosen date «18 декабря»), not a bigger page title */
+.ob-text-display {
+  font-size: var(--ob-font-size-display);
+  font-weight: var(--ob-font-weight-black);
+  line-height: var(--ob-line-height-none);
+  letter-spacing: var(--ob-letter-spacing-display);
+}
 .ob-text-page-title {
   font-size: var(--ob-font-size-2xl);
   font-weight: var(--ob-font-weight-bold);

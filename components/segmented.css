@@ -75,7 +75,12 @@
   pointer-events: none;
 }
 .ob-seg__pill.is-ready {
-  transition: transform var(--ob-duration-move) var(--ob-ease-out);
+  transition:
+    transform var(--ob-duration-move) var(--ob-ease-out),
+    opacity var(--ob-duration-fast);
+}
+.ob-seg__pill.is-empty {
+  opacity: 0;
 }
 .ob-seg--floating {
   /* Size L, like the tiles next to it: 48 = 4 + 40 + 4 */
