@@ -2,6 +2,7 @@
 // Styles: import "oblako/oblako.css" once at the app root.
 export { AppHeader, Brand } from "./components/AppHeader";
 export { Avatar } from "./components/Avatar";
+export { AvatarButton } from "./components/AvatarButton";
 export {
   Badge,
   BADGE_STATUSES,

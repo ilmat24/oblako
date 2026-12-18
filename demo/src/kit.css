@@ -988,9 +988,6 @@
   gap: 4px;
   padding: 4px;
 }
-.overlays-story__avatar-btn {
-  padding: 4px;
-}
 
 /* FormsStory */
 .forms-story__form {
@@ -1054,10 +1051,6 @@
   transition-duration: calc(var(--ob-duration-move) * 5);
 }
 
-/* Header: account tile like the site (avatar 40 inside a 48 tile) */
-.kit-account {
-  padding: 4px;
-}
 /* Header on «Экран» — the kit page itself (?embed=) in a frame of that width, scaled */
 .kit-screen {
   margin-bottom: 12px;

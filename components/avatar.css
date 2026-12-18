@@ -43,3 +43,8 @@
 .ob-avatar--40 .ob-avatar__initials {
   font-size: var(--ob-font-size-md);
 }
+
+/* AvatarButton (components/AvatarButton.tsx): Avatar 40 inside a tile L 48 */
+.ob-avatar-btn {
+  padding: var(--ob-space-1);
+}

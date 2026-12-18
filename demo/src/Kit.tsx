@@ -1,6 +1,7 @@
 import {
   AppHeader,
   Avatar,
+  AvatarButton,
   Badge,
   BADGE_STATUSES,
   BADGE_VARIANTS,
@@ -3314,11 +3315,7 @@ const VACATION_LOGO = (
 );
 
 /** The account button as on the site: a tile with the avatar inside (initials, no user here) */
-const AVATAR = (
-  <IconButton label="Аккаунт: Имя Фамилия" className="kit-account">
-    <Avatar name="Имя Фамилия" />
-  </IconButton>
-);
+const AVATAR = <AvatarButton name="Имя Фамилия" />;
 
 /** A whole header of one product — inline on the page and alone in the ?embed= frames */
 function DemoHeader({ product }: { product: "cert" | "vacation" }) {

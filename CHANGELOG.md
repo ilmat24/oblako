@@ -2,6 +2,11 @@
 
 Ставить по тегу: `npm install github:ilmat24/oblako#vX.Y.Z`.
 
+## v0.4.5 — 2026-12-18
+
+- AvatarButton — кнопка-аккаунт в шапке: плитка L 48 с Avatar 40, trigger у Menu (запрос №33)
+- Ломает: ничего.
+
 ## v0.4.4 — 2026-12-18
 
 - Лицензия MIT; витрина в demo/

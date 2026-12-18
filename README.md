@@ -64,7 +64,7 @@ cd demo && npm install && npm run dev   # http://localhost:5310
 | `components/`           | Компоненты, у каждого `.tsx` + `.css`                                           |
 | `index.ts`              | Публичный API: импортировать только отсюда                                      |
 
-Компоненты: `AppHeader`, `Brand`, `Button` (+ `buttonClass` для ссылок), `IconButton`, `Field` / `Fields` / `FieldGroup`, `DateField`, `DateRange`, `Select`, `Textarea`, `Search`, `Checkbox`, `Segmented`, `Tabs`, `Badge` (+ статусы), `Card`, `EmptyState`, `Progress`, `Tooltip`, `ToastProvider` (+ `useToast`), `TimeField`, `GlassModal`, `Popover`, `Menu` (+ `MenuItem`, `MenuSeparator`, `MenuHeader`), `List` (+ `ListItem`), `Table` (+ `TableTitle`), `Toolbar`, `Avatar`, `ConfirmDialog` (+ `ConfirmDialogSubject`, `ConfirmDialogHint`).
+Компоненты: `AppHeader`, `Brand`, `Button` (+ `buttonClass` для ссылок), `IconButton`, `Field` / `Fields` / `FieldGroup`, `DateField`, `DateRange`, `Select`, `Textarea`, `Search`, `Checkbox`, `Segmented`, `Tabs`, `Badge` (+ статусы), `Card`, `EmptyState`, `Progress`, `Tooltip`, `ToastProvider` (+ `useToast`), `TimeField`, `GlassModal`, `Popover`, `Menu` (+ `MenuItem`, `MenuSeparator`, `MenuHeader`), `List` (+ `ListItem`), `Table` (+ `TableTitle`), `Toolbar`, `Avatar` (+ `AvatarButton`), `ConfirmDialog` (+ `ConfirmDialogSubject`, `ConfirmDialogHint`).
 
 | Нужно                                     | Бери                                           |
 | ----------------------------------------- | ---------------------------------------------- |
@@ -83,6 +83,7 @@ cd demo && npm install && npm run dev   # http://localhost:5310
 | большое окно с содержимым                 | `GlassModal` (длинное — листается внутри)      |
 | «точно удалить?»                          | `ConfirmDialog` (фокус на «Отмена»)            |
 | человек: фото с подложкой                 | `Avatar` (40 — шапка, 32 — списки)             |
+| аккаунт в шапке (открывает меню)          | `AvatarButton` — trigger у `Menu`              |
 | выбор одного из 2–5 рядом                 | `Segmented` (на сером фоне — `floating`)       |
 | переключатель вида одними иконками        | `Segmented iconOnly` (label — имя для диктора) |
 | выбор из списка (категория, состояние)    | `Select` (нативный)                            |

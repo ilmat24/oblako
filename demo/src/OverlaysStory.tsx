@@ -1,5 +1,6 @@
 import {
   Avatar,
+  AvatarButton,
   Button,
   Checkbox,
   ConfirmDialog,
@@ -42,9 +43,7 @@ export function OverlaysStory() {
           align="start"
           width={288}
           trigger={(p) => (
-            <IconButton {...p} label="Аккаунт" className="overlays-story__avatar-btn">
-              <Avatar name="Имя Фамилия" />
-            </IconButton>
+            <AvatarButton {...p} name="Имя Фамилия" />
           )}
         >
           <MenuHeader>
