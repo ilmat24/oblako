@@ -31,6 +31,12 @@ import {
   IconButton,
   List,
   ListItem,
+  Menu,
+  MenuIconItem,
+  MenuIconRow,
+  MenuItem,
+  MenuSection,
+  MenuSeparator,
   presetRange,
   Progress,
   Search,
@@ -104,6 +110,7 @@ type Story =
   | "header"
   | "logo"
   | "overlays"
+  | "menu"
   | "forms";
 
 const STORIES: { group: string; items: { id: Story; name: string }[] }[] = [
@@ -136,6 +143,7 @@ const STORIES: { group: string; items: { id: Story; name: string }[] }[] = [
       { id: "toolbar", name: "Toolbar" },
       { id: "feedback", name: "Tooltip · Toast" },
       { id: "modal", name: "Glass modal" },
+      { id: "menu", name: "Menu" },
       { id: "overlays", name: "Menu · Popover · Avatar · Confirm" },
       { id: "forms", name: "Select · Textarea · S · иконки" },
     ],
@@ -250,6 +258,7 @@ export default function Kit() {
         {story === "toolbar" && <ToolbarStory />}
         {story === "feedback" && <FeedbackStory />}
         {story === "modal" && <ModalStory />}
+        {story === "menu" && <MenuStory />}
         {story === "overlays" && <OverlaysStory />}
         {story === "forms" && <FormsStory />}
         {story === "inventory" && (
@@ -4576,6 +4585,88 @@ function PageHeaderStory() {
               ))}
             </tbody>
           </table>
+        </DocSection>
+      }
+    />
+  );
+}
+
+function MenuStory() {
+  const [prio, setPrio] = useState("none");
+  const [due, setDue] = useState("today");
+  const flag = (c: string) => <Icon name="flag" size={20} style={{ color: c }} />;
+  const code = `<Menu label="Задача" trigger={(p) => <IconButton {...p} label="Ещё">…</IconButton>}>
+  <MenuItem icon={<Icon name="edit" size={20} />} shortcut="⌘E">Изменить</MenuItem>
+  <MenuSeparator />
+  <MenuSection title="Приоритет" shortcut="Y">
+    <MenuIconRow>
+      <MenuIconItem icon={…} label="Высокий" checked onSelect={…} />
+    </MenuIconRow>
+  </MenuSection>
+  <MenuSeparator />
+  <MenuItem icon={<Icon name="copy" size={20} />} end={<Icon name="chevronRight" />} keepOpen>Скопировать</MenuItem>
+  <MenuItem icon={<Icon name="trash" size={20} />} shortcut="⌘⌫" danger>Удалить</MenuItem>
+</Menu>`;
+  return (
+    <DocPage
+      name="Menu"
+      status="v0.7 · черновик"
+      lead={<>Список действий под кнопкой. С горячими клавишами, блоками с заголовком и рядами иконок для быстрого выбора.</>}
+      examplesToc={[["full", "Полное меню"]]}
+      apiToc={[["props", "Свойства"]]}
+      also={[["overlays", "Popover"]]}
+      examples={
+        <DocSection id="full" title="Полное меню" about="shortcut — только подсказка справа, саму клавишу вешает продукт. Иконки в ряду без подписи: у каждой обязательно label.">
+          <Demo code={code}>
+            <Menu
+              label="Задача"
+              align="start"
+              width={320}
+              trigger={(p) => (
+                <IconButton {...p} label="Ещё">
+                  <Icon name="menu" />
+                </IconButton>
+              )}
+            >
+              <MenuItem icon={<Icon name="edit" size={20} />} shortcut="⌘E">Изменить</MenuItem>
+              <MenuItem icon={<Icon name="external" size={20} />} shortcut="⇧G">Перейти к проекту</MenuItem>
+              <MenuSeparator />
+              <MenuSection title="Срок" shortcut="T">
+                <MenuIconRow>
+                  {[["today", "calendar", "Сегодня"], ["wake", "wake", "Утром"], ["work", "work", "На работе"], ["walk", "walk", "Вечером"], ["sleep", "sleep", "Без срока"]].map(([id, ic, l]) => (
+                    <MenuIconItem key={id} icon={<Icon name={ic as never} size={20} />} label={l} checked={due === id} keepOpen onSelect={() => setDue(id)} />
+                  ))}
+                </MenuIconRow>
+              </MenuSection>
+              <MenuSection title="Приоритет" shortcut="Y">
+                <MenuIconRow>
+                  {[["high", "#c0392b", "Высокий"], ["mid", "#e08a2e", "Средний"], ["low", "#3b6fd8", "Низкий"], ["none", "var(--ob-text-muted)", "Без приоритета"]].map(([id, c, l]) => (
+                    <MenuIconItem key={id} icon={flag(c)} label={l} checked={prio === id} keepOpen onSelect={() => setPrio(id)} />
+                  ))}
+                </MenuIconRow>
+              </MenuSection>
+              <MenuSeparator />
+              <MenuItem icon={<Icon name="bell" size={20} />}>Напоминания</MenuItem>
+              <MenuItem icon={<Icon name="copy" size={20} />} end={<Icon name="chevronRight" />} keepOpen>Скопировать</MenuItem>
+              <MenuSeparator />
+              <MenuItem icon={<Icon name="trash" size={20} />} shortcut="⌘⌫" danger>Удалить</MenuItem>
+            </Menu>
+          </Demo>
+        </DocSection>
+      }
+      api={
+        <DocSection id="props" title="Свойства">
+          <PropsTable
+            rows={[
+              ["MenuItem shortcut", "string", "—", "Серая подсказка клавиш справа: ⌘E"],
+              ["MenuSection title", "string", "—", "Блок с жирным заголовком"],
+              ["MenuSection shortcut", "string", "—", "Подсказка клавиши справа от заголовка"],
+              ["MenuIconRow", "—", "—", "Ряд иконок-выборов внутри MenuSection"],
+              ["MenuIconItem icon / label", "ReactNode / string", "—", "Иконка и имя (подсказка и диктор), label обязателен"],
+              ["MenuIconItem checked", "boolean", "—", "Текущий выбор: рамка"],
+              ["MenuIconItem keepOpen", "boolean", "—", "Не закрывать меню после выбора"],
+            ]}
+          />
         </DocSection>
       }
     />

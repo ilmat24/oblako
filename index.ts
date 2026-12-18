@@ -58,7 +58,7 @@ export {
   type IconButtonVariant,
 } from "./components/IconButton";
 export { List, ListItem } from "./components/ListItem";
-export { Menu, MenuHeader, MenuItem, MenuSeparator } from "./components/Menu";
+export { Menu, MenuHeader, MenuIconItem, MenuIconRow, MenuItem, MenuSection, MenuSeparator } from "./components/Menu";
 export { Popover, type PopoverTriggerProps } from "./components/Popover";
 export { Progress } from "./components/Progress";
 export { LOUPE, Search } from "./components/Search";

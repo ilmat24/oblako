@@ -74,3 +74,68 @@
 .ob-menu__check {
   color: var(--ob-text);
 }
+
+/* hotkey hint */
+.ob-menu__kbd {
+  font: inherit;
+  font-size: var(--ob-font-size-sm);
+  color: var(--ob-text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* titled block */
+.ob-menu__section {
+  display: flex;
+  flex-direction: column;
+}
+.ob-menu__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ob-space-2) var(--ob-space-3) var(--ob-space-1);
+  font-size: var(--ob-font-size-md);
+  font-weight: var(--ob-font-weight-semibold, 600);
+  color: var(--ob-text);
+}
+
+/* icon-only choices */
+.ob-menu__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ob-space-1);
+  padding: var(--ob-space-1) var(--ob-space-2) var(--ob-space-2);
+}
+.ob-menu__icon-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ob-size-m, 40px);
+  height: var(--ob-size-m, 40px);
+  border: 0;
+  border-radius: var(--ob-radius-md);
+  background: none;
+  color: var(--ob-text-muted);
+  cursor: pointer;
+}
+.ob-menu__icon-item[aria-checked="true"] {
+  box-shadow: inset 0 0 0 1px var(--ob-border);
+  color: var(--ob-text);
+}
+.ob-menu__icon-item:focus-visible {
+  outline: none;
+  background: var(--ob-bg-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-menu__icon-item:hover {
+    background: var(--ob-bg-muted);
+  }
+}
+.ob-menu__icon-item:active {
+  background: var(--ob-bg-muted);
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .ob-menu__icon-item {
+    width: 44px;
+    height: 44px;
+  }
+}

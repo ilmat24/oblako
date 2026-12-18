@@ -77,6 +77,7 @@ const CloseCtx = createContext<() => void>(() => {});
 export function MenuItem({
   icon,
   end,
+  shortcut,
   checked,
   danger,
   href,
@@ -91,6 +92,8 @@ export function MenuItem({
   icon?: ReactNode;
   /** Right side: a value, a chevron to a submenu */
   end?: ReactNode;
+  /** Hotkey hint on the right, grey: "⌘E". Text only, the key itself is yours to bind */
+  shortcut?: string;
   /** Makes it a choice (menuitemradio) and shows a check when true */
   checked?: boolean;
   danger?: boolean;
@@ -123,8 +126,9 @@ export function MenuItem({
         {icon && <span className="ob-menu__icon">{icon}</span>}
         {children}
       </span>
-      {(end || checked) && (
+      {(end || checked || shortcut) && (
         <span className="ob-menu__end">
+          {shortcut && <kbd className="ob-menu__kbd">{shortcut}</kbd>}
           {end}
           {checked && <Icon name="check" className="ob-menu__check" />}
         </span>
@@ -149,6 +153,66 @@ export function MenuSeparator() {
 /** Non-interactive block on top: who is signed in, a group title */
 export function MenuHeader({ children }: { children: ReactNode }) {
   return <div className="ob-menu__header">{children}</div>;
+}
+
+/** A titled block: bold title, optional hotkey hint on the right, then rows or a MenuIconRow */
+export function MenuSection({
+  title,
+  shortcut,
+  children,
+}: {
+  title: string;
+  shortcut?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="ob-menu__section" role="group" aria-label={title}>
+      <div className="ob-menu__title">
+        <span>{title}</span>
+        {shortcut && <kbd className="ob-menu__kbd">{shortcut}</kbd>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** A row of icon-only choices (due date, priority). Fill it with MenuIconItem */
+export function MenuIconRow({ children }: { children: ReactNode }) {
+  return <div className="ob-menu__icons">{children}</div>;
+}
+
+/** One icon choice. `label` is the name for screen readers and the tooltip */
+export function MenuIconItem({
+  icon,
+  label,
+  checked,
+  keepOpen,
+  onSelect,
+}: {
+  icon: ReactNode;
+  label: string;
+  /** Marks the current choice with a frame */
+  checked?: boolean;
+  keepOpen?: boolean;
+  onSelect?: () => void;
+}) {
+  const close = useContext(CloseCtx);
+  return (
+    <button
+      type="button"
+      role="menuitemradio"
+      aria-checked={!!checked}
+      aria-label={label}
+      title={label}
+      className="ob-menu__icon-item"
+      onClick={() => {
+        onSelect?.();
+        if (!keepOpen) close();
+      }}
+    >
+      {icon}
+    </button>
+  );
 }
 
 function moveFocus(e: KeyboardEvent<HTMLDivElement>) {

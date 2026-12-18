@@ -44,6 +44,9 @@ import {
   ListIcon,
   MagnifyingGlassIcon,
   MoonIcon,
+  FlagIcon,
+  CopyIcon,
+  BellIcon,
   PaperclipIcon,
   PencilSimpleIcon,
   PersonSimpleWalkIcon,
@@ -123,6 +126,9 @@ const ICONS = {
   wake: SunIcon,
   work: BriefcaseIcon,
   walk: PersonSimpleWalkIcon,
+  flag: FlagIcon,
+  copy: CopyIcon,
+  bell: BellIcon,
   sleep: MoonIcon,
 } satisfies Record<string, ComponentType<IconProps>>;
 
