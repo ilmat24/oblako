@@ -3,6 +3,7 @@
 export { AppHeader, Brand } from "./components/AppHeader";
 export { Avatar } from "./components/Avatar";
 export { AvatarButton } from "./components/AvatarButton";
+export { PageHeader, type PageHeaderStep } from "./components/PageHeader";
 export {
   Badge,
   BADGE_STATUSES,

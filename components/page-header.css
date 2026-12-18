@@ -1,0 +1,183 @@
+/* ---------- PageHeader (components/PageHeader.tsx) ---------- */
+.ob-page-header {
+  --ph-title: var(--ob-font-size-2xl);
+  --ph-title-lh: 1.25;
+  /* Side bearing: a letter's ink starts a little right of its box, and the bigger the
+     type, the bigger the gap. Title, description and crumb are pulled left by it
+     (stem letters К Н П ≈ .08em, round С О ≈ .055em, У Т А ≈ 0: .05em is the middle),
+     so their ink lines up on one edge. */
+  --ph-bearing: -0.05em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ob-space-3);
+  width: 100%;
+  margin-bottom: var(--ob-space-5);
+}
+.ob-page-header--large {
+  --ph-title: var(--ob-font-size-hero);
+  --ph-title-lh: 1.2;
+}
+.ob-page-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ob-space-4);
+}
+/* Icon column | text column. Without an icon there is one column. */
+.ob-page-header__main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--ob-space-3);
+  row-gap: var(--ob-space-1);
+  min-width: 0;
+}
+.ob-page-header--icon .ob-page-header__main {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.ob-page-header__title {
+  grid-column: -2 / -1;
+  margin: 0 0 0 var(--ph-bearing);
+  color: var(--ob-text);
+  font-size: var(--ph-title);
+  font-weight: var(--ob-font-weight-bold);
+  line-height: var(--ph-title-lh);
+  letter-spacing: var(--ob-letter-spacing-tight);
+  overflow-wrap: anywhere;
+}
+/* the icon is as tall as the title's first line and centred on it */
+.ob-page-header__icon {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1;
+  align-items: center;
+  height: calc(var(--ph-title) * var(--ph-title-lh));
+  color: var(--ob-text);
+}
+.ob-page-header__desc {
+  grid-column: -2 / -1;
+  max-width: 64ch;
+  margin: 0 0 0 var(--ph-bearing);
+  color: var(--ob-text-muted);
+  font-size: var(--ob-font-size-md);
+  line-height: var(--ob-line-height-normal);
+}
+.ob-page-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ob-space-2);
+}
+/* Large: the page's accent title, as on the certificates stats page */
+.ob-page-header--large .ob-page-header__main {
+  row-gap: var(--ob-space-2);
+}
+.ob-page-header--large .ob-page-header__title {
+  font-weight: var(--ob-font-weight-semibold);
+  letter-spacing: var(--ob-letter-spacing-hero);
+}
+.ob-page-header--large .ob-page-header__desc {
+  font-size: var(--ob-font-size-lg);
+}
+
+/* Way up: breadcrumbs. Links grey, this page dark. The first crumb's text (not its hover
+   plate) lines up with the title: the plate hangs out to the left. */
+.ob-page-header__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ob-space-1);
+  margin: 0 0 0 calc(var(--ob-space-2) * -1);
+  padding: 0;
+  list-style: none;
+}
+.ob-page-header__crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-1);
+  min-width: 0;
+}
+.ob-page-header__crumbs a,
+.ob-page-header__crumbs button,
+.ob-page-header__crumbs [aria-current] {
+  padding: var(--ob-space-1) var(--ob-space-2);
+  border: 0;
+  border-radius: var(--ob-radius-sm);
+  background: none;
+  color: var(--ob-text-muted);
+  font: inherit;
+  font-size: var(--ob-font-size-md);
+  font-weight: var(--ob-font-weight-semibold);
+  line-height: var(--ob-line-height-snug);
+  text-decoration: none;
+}
+.ob-page-header__crumbs a,
+.ob-page-header__crumbs button {
+  cursor: pointer;
+  transition:
+    background-color var(--ob-duration-fast) ease,
+    color var(--ob-duration-fast) ease;
+}
+.ob-page-header__crumbs [aria-current] {
+  color: var(--ob-text);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-page-header__crumbs a:hover,
+  .ob-page-header__crumbs button:hover {
+    background: var(--ob-bg-muted);
+    color: var(--ob-text);
+  }
+}
+.ob-page-header__crumbs a:focus-visible,
+.ob-page-header__crumbs button:focus-visible {
+  outline: 2px solid var(--ob-focus-ring);
+  outline-offset: 1px;
+}
+.ob-page-header__sep {
+  color: var(--ob-text-disabled);
+}
+.ob-page-header__up {
+  display: none;
+  color: var(--ob-text-muted);
+}
+
+@media (max-width: 560px) {
+  .ob-page-header__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ob-space-3);
+  }
+  .ob-page-header__actions {
+    flex-wrap: wrap;
+  }
+  .ob-page-header--large {
+    --ph-title: var(--ob-font-size-2xl);
+    --ph-title-lh: 1.25;
+  }
+  .ob-page-header--large .ob-page-header__desc {
+    font-size: var(--ob-font-size-md);
+  }
+  /* The trail folds to one step up: «‹ Настройки» */
+  .ob-page-header__crumbs li:not(:nth-last-child(2)) {
+    display: none;
+  }
+  .ob-page-header__crumbs:has(li:nth-last-child(2)) li:nth-last-child(2) .ob-page-header__sep {
+    display: none;
+  }
+  .ob-page-header__up {
+    display: block;
+  }
+  /* the one step left is the only way up: a finger-sized target, not 28px */
+  .ob-page-header__crumbs li:nth-last-child(2) a,
+  .ob-page-header__crumbs li:nth-last-child(2) button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ob-size-m);
+  }
+}
+
+/* Tabs under the title: the first tab's text and its green line start on the same edge as
+   the title (the tab's own 4px side padding would push the text in) */
+.ob-page-header .ob-tabs__tab:first-child {
+  padding-left: 0;
+}

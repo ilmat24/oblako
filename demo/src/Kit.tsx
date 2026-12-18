@@ -2,6 +2,7 @@ import {
   AppHeader,
   Avatar,
   AvatarButton,
+  PageHeader,
   Badge,
   BADGE_STATUSES,
   BADGE_VARIANTS,
@@ -117,6 +118,7 @@ const STORIES: { group: string; items: { id: Story; name: string }[] }[] = [
       { id: "checkbox", name: "Checkbox" },
       { id: "segmented", name: "Segmented" },
       { id: "tabs", name: "Tabs" },
+      { id: "pageheader", name: "PageHeader" },
       { id: "badge", name: "Badge" },
       { id: "list", name: "List · ListItem" },
       { id: "table", name: "Table" },
@@ -228,6 +230,7 @@ export default function Kit() {
         {story === "checkbox" && <CheckboxStory />}
         {story === "segmented" && <SegmentedStory />}
         {story === "tabs" && <TabsStory />}
+        {story === "pageheader" && <PageHeaderStory />}
         {story === "badge" && <BadgeStory />}
         {story === "list" && <ListStory />}
         {story === "table" && <TableStory />}
@@ -4398,6 +4401,174 @@ function IconButtonStory() {
 }
 
 /* ---------- Badge ---------- */
+
+function PageHeaderStory() {
+  const crumbs = [
+    { label: "Настройки", href: "#" },
+    { label: "Команда", href: "#" },
+    { label: "Участники" },
+  ];
+  const invite = (
+    <>
+      <Button variant="secondary" size="m">
+        Экспорт
+      </Button>
+      <Button size="m">Пригласить</Button>
+    </>
+  );
+  return (
+    <DocPage
+      name="PageHeader"
+      status="v0.5.1 · черновик"
+      lead={
+        <>
+          Верх страницы: где ты (хлебные крошки или «назад»), заголовок, пояснение и
+          действия справа. Стандартный (24) для большинства страниц и большой (48) —
+          как на странице статистики сертификатов.
+        </>
+      }
+      examplesToc={[
+        ["std", "Стандартный"],
+        ["crumbs", "Хлебные крошки"],
+        ["short", "На уровень вглубь"],
+        ["large", "Большой"],
+        ["slots", "Иконка и вкладки"],
+      ]}
+      apiToc={[["props", "Свойства"]]}
+      also={[["button", "Button"]]}
+      examples={
+        <>
+          <DocSection
+            id="std"
+            title="Стандартный"
+            about="Страница верхнего уровня: заголовок, пояснение, действия. На телефоне действия уходят под заголовок."
+          >
+            <Demo
+              code={`<PageHeader title="Участники" description="…" actions={<Button>Пригласить</Button>} />`}
+            >
+              <PageHeader
+                title="Участники команды"
+                description="Управляй участниками и правами доступа."
+                actions={invite}
+              />
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="crumbs"
+            title="Хлебные крошки"
+            about="Для вложенных страниц, глубже одного уровня. Последняя — эта страница, не ссылка (aria-current). На телефоне путь сворачивается до одного шага вверх."
+          >
+            <Demo
+              code={`<PageHeader breadcrumbs={[{ label: "Настройки", href: "/s" }, { label: "Команда", href: "/s/team" }, { label: "Участники" }]} title="Участники" />`}
+            >
+              <PageHeader
+                breadcrumbs={crumbs}
+                title="Участники команды"
+                description="Управляй участниками и правами доступа."
+                actions={invite}
+              />
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="short"
+            title="Страница на уровень вглубь"
+            about="Две ступени вместо кнопки «назад»: «назад» неоднозначна (в историю или на уровень выше?) и дублирует крошки. На телефоне путь сам сворачивается в одну ссылку «‹ Обзор»."
+          >
+            <Demo code={`<PageHeader breadcrumbs={[{ label: "Обзор", href: "/" }, { label: "Ремонт квартиры" }]} title="Ремонт квартиры" />`}>
+              <PageHeader
+                breadcrumbs={[{ label: "Обзор", href: "#" }, { label: "Ремонт квартиры" }]}
+                title="Ремонт квартиры"
+                description="12 задач, обновлено сегодня"
+                actions={<Button size="m">Добавить задачу</Button>}
+              />
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="large"
+            title="Большой"
+            about="Заголовок — главный акцент экрана, как на странице статистики сертификатов. 48 на компьютере, 24 на телефоне. Не для рабочих экранов, где важен каждый пиксель."
+          >
+            <Demo code={`<PageHeader size="large" title="Статистика" description="…" />`}>
+              <PageHeader
+                size="large"
+                title="Статистика"
+                description="Скачивания сертификатов за выбранный период."
+                actions={<Button size="m">Выгрузить</Button>}
+              />
+            </Demo>
+            <Demo code={`<PageHeader size="large" breadcrumbs={…} title="Статистика" />`}>
+              <PageHeader
+                size="large"
+                breadcrumbs={[{ label: "Сертификаты", href: "#" }, { label: "Статистика" }]}
+                title="Статистика"
+              />
+            </Demo>
+          </DocSection>
+          <DocSection
+            id="slots"
+            title="Иконка и вкладки"
+            about="icon стоит перед заголовком (иконка проекта). Всё, что внутри, — под строкой заголовка: вкладки, панель фильтров."
+          >
+            <Demo code={`<PageHeader icon={<Icon name="calendar" size={20} />} title="Календарь">…</PageHeader>`}>
+              <PageHeader
+                breadcrumbs={[{ label: "Обзор", href: "#" }, { label: "Календарь" }]}
+                icon={<Icon name="calendar" size={20} />}
+                title="Календарь"
+                description="Неделя с 14 по 20 декабря"
+                actions={
+                  <IconButton label="Изменить" size="m">
+                    <Icon name="edit" size={20} />
+                  </IconButton>
+                }
+              >
+                <Tabs
+                  label="Раздел"
+                  value="a"
+                  onChange={() => {}}
+                  options={[
+                    { value: "a", label: "Неделя" },
+                    { value: "b", label: "Месяц" },
+                  ]}
+                />
+              </PageHeader>
+            </Demo>
+          </DocSection>
+        </>
+      }
+      api={
+        <DocSection id="props" title="Свойства">
+          <table className="doc-table">
+            <thead>
+              <tr>
+                <th>Проп</th>
+                <th>Что делает</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["title", "Заголовок страницы (h1)"],
+                ["description", "Серый текст под заголовком"],
+                ["size", "m (24, по умолчанию) · large (48, на телефоне 24)"],
+                ["breadcrumbs", "Путь: [{label, href|onClick}], последний — эта страница"],
+                ["icon", "Перед заголовком"],
+                ["actions", "Справа; на телефоне под заголовком"],
+                ["children", "Под строкой заголовка: Tabs, Toolbar"],
+                ["linkAs", "Компонент ссылки (next/link)"],
+              ].map(([k, v]) => (
+                <tr key={k}>
+                  <td>
+                    <code>{k}</code>
+                  </td>
+                  <td>{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </DocSection>
+      }
+    />
+  );
+}
 
 function BadgeStory() {
   return (

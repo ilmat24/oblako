@@ -64,7 +64,7 @@ cd demo && npm install && npm run dev   # http://localhost:5310
 | `components/`           | Компоненты, у каждого `.tsx` + `.css`                                           |
 | `index.ts`              | Публичный API: импортировать только отсюда                                      |
 
-Компоненты: `AppHeader`, `Brand`, `Button` (+ `buttonClass` для ссылок), `IconButton`, `Field` / `Fields` / `FieldGroup`, `DateField`, `DateRange`, `Select`, `Textarea`, `Search`, `Checkbox`, `Segmented`, `Tabs`, `Badge` (+ статусы), `Card`, `EmptyState`, `Progress`, `Tooltip`, `ToastProvider` (+ `useToast`), `TimeField`, `GlassModal`, `Popover`, `Menu` (+ `MenuItem`, `MenuSeparator`, `MenuHeader`), `List` (+ `ListItem`), `Table` (+ `TableTitle`), `Toolbar`, `Avatar` (+ `AvatarButton`), `ConfirmDialog` (+ `ConfirmDialogSubject`, `ConfirmDialogHint`).
+Компоненты: `AppHeader`, `Brand`, `Button` (+ `buttonClass` для ссылок), `IconButton`, `Field` / `Fields` / `FieldGroup`, `DateField`, `DateRange`, `Select`, `Textarea`, `Search`, `Checkbox`, `Segmented`, `Tabs`, `Badge` (+ статусы), `Card`, `EmptyState`, `Progress`, `Tooltip`, `ToastProvider` (+ `useToast`), `TimeField`, `GlassModal`, `Popover`, `Menu` (+ `MenuItem`, `MenuSeparator`, `MenuHeader`), `List` (+ `ListItem`), `Table` (+ `TableTitle`), `Toolbar`, `Avatar` (+ `AvatarButton`), `PageHeader`, `ConfirmDialog` (+ `ConfirmDialogSubject`, `ConfirmDialogHint`).
 
 | Нужно                                     | Бери                                           |
 | ----------------------------------------- | ---------------------------------------------- |
@@ -86,6 +86,7 @@ cd demo && npm install && npm run dev   # http://localhost:5310
 | аккаунт в шапке (открывает меню)          | `AvatarButton` — trigger у `Menu`              |
 | число у заголовка секции                  | `Badge variant="plain"`                        |
 | принадлежность: проект, категория         | `Badge variant="tag"` (не `status="muted"`)    |
+| верх страницы: путь, заголовок, действия    | `PageHeader` (`breadcrumbs`; `size="large"` — 48) |
 | крупная дата / акцент экрана (один)       | `.ob-text-display` (32)                        |
 | тихое поле «+ Добавить» над списком       | `Field variant="subtle"`                       |
 | выбор одного из 2–5 рядом                 | `Segmented` (на сером фоне — `floating`)       |

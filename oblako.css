@@ -24,5 +24,6 @@
 @import "./components/tooltip.css";
 @import "./components/toast.css";
 @import "./components/avatar.css";
+@import "./components/page-header.css";
 @import "./components/confirm-dialog.css";
 @import "./components/toolbar.css";
