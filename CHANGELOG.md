@@ -2,6 +2,14 @@
 
 Ставить по тегу: `npm install github:ilmat24/oblako#vX.Y.Z`.
 
+## v0.7.0 — 2026-12-18
+
+- Menu: подсказки клавиш (MenuItem shortcut)
+- Menu: блок с заголовком MenuSection
+- Menu: ряд иконок-выборов MenuIconRow + MenuIconItem
+- Иконки: flag, copy, bell
+- Ломает: Ничего.
+
 ## v0.6.0 — 2026-12-18
 
 - Status — слово про состояние, приоритет, «Новое» (tone: success, warning, danger, info, muted, accent), одна строка до 200 px
