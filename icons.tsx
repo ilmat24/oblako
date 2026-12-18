@@ -20,6 +20,7 @@
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
+  ArrowUpRightIcon,
   ArrowsInSimpleIcon,
   ArrowsOutSimpleIcon,
   CalendarBlankIcon,
@@ -35,7 +36,6 @@ import {
   FunnelSimpleIcon,
   GlobeIcon,
   HourglassIcon,
-  type IconProps,
   LinkSimpleIcon,
   ListBulletsIcon,
   ListChecksIcon,
@@ -51,6 +51,7 @@ import {
   SquaresFourIcon,
   TreeStructureIcon,
   XIcon,
+  type IconProps,
 } from "@phosphor-icons/react";
 import type { ComponentType, SVGProps } from "react";
 
@@ -105,6 +106,7 @@ const ICONS = {
   viewGrid: SquaresFourIcon,
   attach: PaperclipIcon,
   link: LinkSimpleIcon,
+  external: ArrowUpRightIcon,
   subtasks: TreeStructureIcon,
   expand: ArrowsOutSimpleIcon,
   collapse: ArrowsInSimpleIcon,

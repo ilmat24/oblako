@@ -86,6 +86,7 @@ scripts/install.sh <папка-кита-в-проекте>               # те�
 | «готово» / «удалено — отменить»           | `useToast`                                     |
 | время: начало, напоминание                | `TimeField`                                    |
 | иконка, единица, кнопка внутри поля       | `Field` + `start` / `end`                      |
+| ссылка наружу внутри поля («Открыть в …») | `Field end` + `<a className={buttonClass("tertiary", "s")}>` + `Icon name="external"` (в поле кнопка серая сама) |
 
 ### Где лежит → что брать
 
@@ -158,7 +159,7 @@ import { Icon } from "…/oblako";
 
 Так размер, толщина и цвет всегда правильные, а заменить рисунок можно одной строкой в `icons.tsx` — поменяется везде.
 
-Сейчас есть (`ICON_NAMES`): `help`, `stats`, `edit`, `filter`, `globe`, `check`, `chevronDown`, `chevronRight`, `chevronLeft`, `search`, `close`, `download`, `trash`, `logout`; для других продуктов — `menu`, `sidebar`, `add`, `addFolder`, `arrowLeft`, `arrowRight`, `settings`, `calendar`, `time`, `waiting`, `done`, `tasks`, `viewList`, `viewGrid`, `attach`, `link`, `subtasks`, `expand`, `collapse`. **Только 20** (в 16 не проходят бюджет деталей): `addFolder`, `tasks`, `settings`, `viewGrid`. Как выглядят — страница «Иконки» на витрине.
+Сейчас есть (`ICON_NAMES`): `help`, `stats`, `edit`, `filter`, `globe`, `check`, `chevronDown`, `chevronRight`, `chevronLeft`, `search`, `close`, `download`, `trash`, `logout`; для других продуктов — `menu`, `sidebar`, `add`, `addFolder`, `arrowLeft`, `arrowRight`, `settings`, `calendar`, `time`, `waiting`, `done`, `tasks`, `viewList`, `viewGrid`, `attach`, `link`, `external`, `subtasks`, `expand`, `collapse`. **Только 20** (в 16 не проходят бюджет деталей): `addFolder`, `tasks`, `settings`, `viewGrid`. Как выглядят — страница «Иконки» на витрине.
 
 ### Правила
 

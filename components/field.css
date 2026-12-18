@@ -207,6 +207,17 @@
 .ob-field__end:not(:has(button, select, a)) {
   padding-right: calc(var(--ob-field-px) - var(--ob-space-1));
 }
+/* a tertiary button or link in the slot sits on the white field: grey tile, no shadow */
+.ob-field__end .ob-btn--tertiary {
+  background: var(--ob-bg-muted);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ob-field__end .ob-btn--tertiary:hover:not(:disabled) {
+    background: var(--ob-bg-muted-hover);
+    box-shadow: none;
+  }
+}
 .ob-field__end .ob-field {
   gap: 0;
 }
