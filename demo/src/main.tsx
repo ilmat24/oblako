@@ -1,4 +1,6 @@
+import "oblako/fonts.css";
 import "oblako/oblako.css";
+import "oblako/base.css";
 import "./kit.css";
 
 import { StrictMode } from "react";
