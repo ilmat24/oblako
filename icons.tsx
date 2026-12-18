@@ -50,6 +50,7 @@ import {
   SlidersHorizontalIcon,
   SquaresFourIcon,
   TreeStructureIcon,
+  UserIcon,
   XIcon,
   type IconProps,
 } from "@phosphor-icons/react";
@@ -107,6 +108,7 @@ const ICONS = {
   attach: PaperclipIcon,
   link: LinkSimpleIcon,
   external: ArrowUpRightIcon,
+  user: UserIcon,
   subtasks: TreeStructureIcon,
   expand: ArrowsOutSimpleIcon,
   collapse: ArrowsInSimpleIcon,
